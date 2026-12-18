@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ROAST PEACE AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            background: #080b18;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(90deg, #6a00ff, #0077ff);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        select, input, button {
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+        }
+
+        select {
+            background: #202640;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        #chat {
+            height: 400px;
+            overflow-y: auto;
+            background: #11172b;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            max-width: 80%;
+            white-space: pre-wrap;
+        }
+
+        .user {
+            background: #5b25d9;
+            margin-left: auto;
+        }
+
+        .ai {
+            background: #26314d;
+            margin-right: auto;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            background: #202640;
+            color: white;
+            min-width: 0;
+        }
+
+        button {
+            background: #7c3cff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #9b69ff;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🔥 ROAST PEACE AI 🤖</header>
+
+<div class="container">
+
+    <h3>Choose AI Personality</h3>
+
+    <select id="mode">
+        <option value="roast">🔥 Roast Mode</option>
+        <option value="peaceful">🕊️ Peaceful Mode</option>
+        <option value="bro">😎 Bro Mode</option>
+    </select>
+
+    <div id="chat">
+        <div class="message ai">
+            AI: Welcome to Roast Peace AI! Let's chat bro!
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input id="message" placeholder="Type your message..." />
+        <button onclick="sendMessage()">SEND</button>
+    </div>
+
+    <footer>ROAST PEACE AI • Powered by Groq</footer>
+
+</div>
+
+<script>
+async function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+    const mode = document.getElementById("mode").value;
+
+    const message = input.value.trim();
+    if (!message) return;
+
+    chat.innerHTML += `<div class="message user">YOU: ${escapeHTML(message)}</div>`;
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+
+    const loading = document.createElement("div");
+    loading.className = "message ai";
+    loading.textContent = "AI is thinking...";
+    chat.appendChild(loading);
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message: message, mode: mode})
+        });
+
+        const data = await response.json();
+        loading.textContent = "AI: " + (data.reply || data.error || "No response");
+    } catch (error) {
+        loading.textContent = "AI: Connection error!";
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function escapeHTML(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+document.getElementById("message").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
