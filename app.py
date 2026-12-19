@@ -1,59 +1,52 @@
 
-from flask import Flask, render_template, request, jsonify, make_response
+from flask import Flask, render_template, request, jsonify
 from chatbot import get_response
-import uuid
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    response = make_response(render_template("index.html"))
-
-    user_id = request.cookies.get("roast_peace_user")
-
-    if not user_id:
-        user_id = str(uuid.uuid4())
-        response.set_cookie(
-            "roast_peace_user",
-            user_id,
-            max_age=60 * 60 * 24 * 365 * 5,
-            httponly=True,
-            samesite="Lax",
-            secure=True
-        )
-
-    return response
+    return render_template("index.html")
 
 
 @app.route("/chat", methods=["POST"])
 def chat():
-    data = request.json or {}
+    data = request.get_json(silent=True) or {}
 
     user_message = data.get("message", "")
     mode = data.get("mode", "peaceful")
+    memories = data.get("memories", [])
 
-    user_id = request.cookies.get("roast_peace_user")
+    if not isinstance(user_message, str) or not user_message.strip():
+        return jsonify({"error": "Please enter a message."}), 400
 
-    if not user_id:
-        user_id = str(uuid.uuid4())
+    if not isinstance(memories, list):
+        memories = []
+
+    memories = [
+        item[:250]
+        for item in memories[:30]
+        if isinstance(item, str)
+    ]
 
     try:
-        reply = get_response(user_message, mode, user_id)
-        response = jsonify({"reply": reply})
-
-        response.set_cookie(
-            "roast_peace_user",
-            user_id,
-            max_age=60 * 60 * 24 * 365 * 5,
-            httponly=True,
-            samesite="Lax",
-            secure=True
+        result = get_response(
+            user_message,
+            mode,
+            memories
         )
 
-        return response
+        return jsonify({
+            "reply": result["reply"],
+            "memory": result["memory"]
+        })
 
     except Exception as e:
-        return jsonify({"reply": f"AI Error: {e}"}), 500
+        print("Chat error:", e)
+        return jsonify({
+            "reply": "Bro 😭 Something went wrong. Please try again!",
+            "memory": ""
+        }), 500
 
 
 if __name__ == "__main__":
