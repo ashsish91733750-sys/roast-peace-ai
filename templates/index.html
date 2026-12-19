@@ -4,428 +4,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROAST PEACE AI</title>
+<title>Roast Peace AI</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: #080914;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080b12;
     color: white;
-    font-family: Arial, sans-serif;
-}
-
-.page {
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr minmax(380px, 650px) 1fr;
-    gap: 18px;
-    padding: 18px;
+    overflow-x: hidden;
 }
 
-/* LEFT AND RIGHT WORLDS */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(340px, 620px) 1fr;
+    min-height: 100vh;
+}
+
+/* =================================
+   SIDE WORLDS
+================================= */
 
 .side {
-    min-height: calc(100vh - 36px);
-    border-radius: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
     position: relative;
+    min-height: 100vh;
     overflow: hidden;
-    isolation: isolate;
-}
-
-.side-content {
-    position: relative;
-    z-index: 2;
-}
-
-.side h1 {
-    font-size: clamp(25px, 4vw, 50px);
-    text-shadow: 0 0 25px currentColor;
-}
-
-.side p {
-    line-height: 1.6;
+    background-size: cover;
+    background-position: center;
 }
 
 .hell {
-    background: linear-gradient(
-        180deg,
-        #240309,
-        #9e1805,
-        #ff4b00,
-        #180205
-    );
-    animation: hellGlow 4s infinite alternate;
+    background:
+        linear-gradient(
+            rgba(15, 0, 0, 0.30),
+            rgba(20, 0, 0, 0.60)
+        ),
+        url("https://images.unsplash.com/photo-1623059570754-5462839e76a7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=80&w=1800");
+
+    background-size: cover;
+    background-position: center;
 }
 
 .peace {
+    background:
+        linear-gradient(
+            rgba(0, 15, 10, 0.15),
+            rgba(0, 20, 10, 0.40)
+        ),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.side::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hell::after {
     background: linear-gradient(
         180deg,
-        #053957,
-        #008c94,
-        #12613f,
-        #031a29
+        rgba(255, 50, 0, 0.08),
+        rgba(0, 0, 0, 0.20)
     );
-    animation: peaceGlow 6s infinite alternate;
 }
 
-@keyframes hellGlow {
-    from {
-        filter: brightness(.8);
-        background-position: 0 0;
-    }
-    to {
-        filter: brightness(1.3);
-        background-position: 0 100%;
-    }
+.peace::after {
+    background: linear-gradient(
+        180deg,
+        rgba(0, 150, 100, 0.05),
+        rgba(0, 0, 0, 0.10)
+    );
 }
 
-@keyframes peaceGlow {
-    from {
-        filter: hue-rotate(0deg) brightness(.9);
-    }
-    to {
-        filter: hue-rotate(25deg) brightness(1.2);
-    }
+.side-title {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 30px;
+    font-weight: bold;
+    text-shadow: 0 0 20px black;
 }
 
-/* FLOATING FEATHERS */
+.hell .side-title {
+    color: #ff8a43;
+    text-shadow: 0 0 20px #ff2600;
+}
+
+.peace .side-title {
+    color: #a5ffca;
+    text-shadow: 0 0 20px #008c55;
+}
+
+/* =================================
+   FLOATING FEATHERS
+   PRESERVED ANIMATION
+================================= */
 
 .feather {
     position: absolute;
-    bottom: -60px;
-    font-size: 28px;
+    z-index: 2;
     pointer-events: none;
-    opacity: 0;
+    font-size: 24px;
+    opacity: 0.8;
     animation: featherFloat linear infinite;
-    z-index: 1;
-    user-select: none;
 }
 
 .hell .feather {
-    filter: drop-shadow(0 0 12px #ff3900);
+    filter: drop-shadow(0 0 8px orange);
 }
 
 .peace .feather {
-    filter: drop-shadow(0 0 12px #00ffd5);
+    filter: drop-shadow(0 0 8px lightgreen);
 }
 
 @keyframes featherFloat {
     0% {
-        transform: translateY(0) translateX(0) rotate(0deg);
+        transform: translateY(110vh) rotate(0deg);
         opacity: 0;
     }
 
-    15% {
-        opacity: .9;
+    10% {
+        opacity: 0.8;
     }
 
     50% {
-        transform: translateY(-50vh) translateX(40px) rotate(140deg);
+        transform: translateY(50vh) rotate(180deg);
+    }
+
+    90% {
+        opacity: 0.8;
     }
 
     100% {
-        transform: translateY(-110vh) translateX(-45px) rotate(300deg);
+        transform: translateY(-15vh) rotate(360deg);
         opacity: 0;
     }
 }
 
-/* CENTER CHAT */
+/* =================================
+   CENTER CHAT AREA
+================================= */
 
-.chat {
-    background: #111426;
-    border: 1px solid #292e4a;
-    border-radius: 25px;
-    padding: 20px;
+.center {
+    position: relative;
+    z-index: 5;
+    background: rgba(8, 11, 20, 0.97);
+    padding: 25px;
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 36px);
-    box-shadow: 0 0 35px #0009;
+    min-height: 100vh;
+    box-shadow: 0 0 40px black;
 }
 
-.header {
+header {
     text-align: center;
+    margin-bottom: 20px;
 }
 
-.header h1 {
-    font-size: 30px;
+header h1 {
+    font-size: 36px;
     background: linear-gradient(
         90deg,
         #ff5722,
-        #a37bff,
-        #35e7d1
+        #ffffff,
+        #53e8a4
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-.header p {
-    color: #9298b5;
+header p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+.owner {
+    margin-top: 8px;
+    color: #ffd36a;
     font-size: 13px;
 }
 
-/* THREE ANIMATED MODE CARDS */
+/* =================================
+   MODE CARDS
+================================= */
 
-.worlds {
+.modes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    margin: 15px 0;
+    margin-bottom: 20px;
 }
 
-.world-card {
-    position: relative;
-    overflow: hidden;
-    height: 115px;
-    border-radius: 16px;
-    border: 2px solid #343750;
+.mode-card {
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 15px 8px;
+    text-align: center;
     cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transition: .3s;
-    isolation: isolate;
+    transition: 0.3s;
+    background: #141824;
 }
 
-.world-card strong {
+.mode-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #555;
+}
+
+.mode-card h3 {
     font-size: 15px;
-    text-shadow: 0 0 10px black;
+    margin-bottom: 6px;
 }
 
-.world-card span {
+.mode-card p {
     font-size: 11px;
-    margin-top: 8px;
-    color: #eee;
+    color: #aaa;
 }
-
-.world-card:hover {
-    transform: translateY(-5px) scale(1.03);
-}
-
-.world-card.active {
-    border-color: white;
-    box-shadow: 0 0 22px currentColor;
-    transform: scale(1.04);
-}
-
-/* HELL ROAST CARD */
 
 .roast-card {
-    background: linear-gradient(
-        180deg,
-        #350606,
-        #ff3300,
-        #5b0700
-    );
-    animation: fireRise 3s infinite alternate;
+    border-color: #ff5722;
 }
 
-.roast-card::before {
-    content: "";
-    position: absolute;
-    inset: -50%;
-    background: repeating-linear-gradient(
-        45deg,
-        transparent 0 20px,
-        #ff9b0022 25px,
-        #ff260055 35px,
-        transparent 45px
-    );
-    animation: cardFire 2s linear infinite;
-    z-index: -1;
+.roast-card:hover,
+.roast-card.active {
+    background: #3b150e;
+    box-shadow: 0 0 20px #ff4500;
 }
-
-/* PEACE CARD */
 
 .peace-card {
-    background: linear-gradient(
-        120deg,
-        #064e73,
-        #00a99c,
-        #175b42
-    );
-    animation: peacefulMove 6s infinite alternate;
+    border-color: #2edc91;
 }
 
-.peace-card::before {
-    content: "☁     ☁       ☁";
-    position: absolute;
-    font-size: 35px;
-    white-space: nowrap;
-    opacity: .4;
-    animation: cardClouds 8s linear infinite;
-    z-index: -1;
+.peace-card:hover,
+.peace-card.active {
+    background: #0d3022;
+    box-shadow: 0 0 20px #00aa66;
 }
-
-/* BRO CHILL CARD */
 
 .bro-card {
-    background: linear-gradient(
-        135deg,
-        #13044a,
-        #5420a8,
-        #041c62
-    );
-    animation: neonMove 4s infinite alternate;
+    border-color: #7c83ff;
 }
 
-.bro-card::before {
-    content: "✦   ✧    ✦    ✧";
-    position: absolute;
-    font-size: 32px;
-    color: #8ffcff;
-    text-shadow: 0 0 20px #00eaff;
-    animation: cardStars 4s infinite alternate;
-    z-index: -1;
+.bro-card:hover,
+.bro-card.active {
+    background: #202044;
+    box-shadow: 0 0 20px #7777ff;
 }
 
-@keyframes fireRise {
-    from {
-        filter: brightness(.8);
-    }
-    to {
-        filter: brightness(1.4);
-    }
-}
+/* =================================
+   CHAT BOX
+================================= */
 
-@keyframes cardFire {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(-30px);
-    }
-}
-
-@keyframes peacefulMove {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 100% 100%;
-        filter: brightness(1.2);
-    }
-}
-
-@keyframes cardClouds {
-    from {
-        transform: translateX(-20px);
-    }
-    to {
-        transform: translateX(20px);
-    }
-}
-
-@keyframes neonMove {
-    from {
-        filter: hue-rotate(0deg);
-    }
-    to {
-        filter: hue-rotate(50deg) brightness(1.3);
-    }
-}
-
-@keyframes cardStars {
-    from {
-        transform: translateX(-15px) rotate(0deg);
-        opacity: .4;
-    }
-    to {
-        transform: translateX(15px) rotate(20deg);
-        opacity: 1;
-    }
-}
-
-/* CHAT MESSAGES */
-
-.messages {
+.chat-box {
     flex: 1;
-    min-height: 250px;
+    min-height: 300px;
     max-height: 55vh;
     overflow-y: auto;
-    padding: 8px;
+    background: #0c101a;
+    border: 1px solid #292f40;
+    border-radius: 15px;
+    padding: 15px;
 }
 
 .message {
-    padding: 13px;
-    border-radius: 14px;
-    margin: 10px 0;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    line-height: 1.5;
 }
 
-.user {
-    background: #42377c;
-    margin-left: 25px;
+.user-message {
+    background: #252e46;
+    margin-left: 15%;
 }
 
-.ai {
-    background: #20263a;
-    margin-right: 25px;
+.ai-message {
+    background: #171d29;
+    border: 1px solid #2d3546;
+    margin-right: 10%;
 }
 
-/* INPUT */
-
-.input-area {
+.chat-form {
     display: flex;
     gap: 10px;
+    margin-top: 15px;
 }
 
-input {
+#messageInput {
     flex: 1;
-    min-width: 0;
     padding: 14px;
     border-radius: 12px;
-    background: #080b17;
-    border: 1px solid #353a55;
+    border: 1px solid #343b50;
+    background: #141824;
     color: white;
     outline: none;
+    font-size: 15px;
 }
 
-input:focus {
-    border-color: #8874ff;
+#messageInput:focus {
+    border-color: #7c83ff;
 }
 
-.send {
+#sendButton {
+    padding: 14px 20px;
     border: none;
     border-radius: 12px;
-    padding: 0 18px;
-    background: linear-gradient(
-        135deg,
-        #7659ff,
-        #a33bff
-    );
+    background: linear-gradient(135deg, #ff5722, #6c63ff);
     color: white;
     font-weight: bold;
     cursor: pointer;
 }
 
-.send:hover {
-    filter: brightness(1.2);
+#sendButton:hover {
+    opacity: 0.85;
 }
 
-.status {
-    color: #999fba;
+#sendButton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+footer {
     text-align: center;
+    margin-top: 18px;
     font-size: 12px;
-    margin-top: 10px;
+    color: #777;
 }
 
-/* MOBILE RESPONSIVE */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 900px) {
-    .page {
+    .main-layout {
         grid-template-columns: 1fr;
     }
 
@@ -433,21 +357,33 @@ input:focus {
         min-height: 180px;
     }
 
-    .chat {
-        min-height: 75vh;
+    .center {
+        min-height: 85vh;
+    }
+
+    .chat-box {
+        max-height: 60vh;
+    }
+
+    .side-title {
+        font-size: 25px;
     }
 }
 
 @media (max-width: 450px) {
-    .world-card {
-        height: 100px;
+    .center {
+        padding: 15px;
     }
 
-    .world-card strong {
+    header h1 {
+        font-size: 29px;
+    }
+
+    .mode-card h3 {
         font-size: 12px;
     }
 
-    .world-card span {
+    .mode-card p {
         font-size: 10px;
     }
 }
@@ -456,210 +392,230 @@ input:focus {
 
 <body>
 
-<div class="page">
+<div class="main-layout">
 
-    <!-- LEFT HELL WORLD -->
-
-    <section class="side hell" id="hell">
-        <div class="side-content">
-            <h1>🔥 HELL ROAST 🔥</h1>
-            <p>
-                Welcome to the Inferno.<br>
-                Prepare for savage AI roasts!
-            </p>
-        </div>
+    <!-- HELL ROAST WORLD -->
+    <section class="side hell" id="hellWorld">
+        <h2 class="side-title">🔥 HELL ROAST 🔥</h2>
     </section>
 
-    <!-- CENTER CHAT -->
+    <!-- CHATBOT CENTER -->
+    <main class="center">
 
-    <main class="chat">
-
-        <div class="header">
+        <header>
             <h1>ROAST PEACE AI</h1>
-            <p>Choose your world and unleash your AI.</p>
+            <p>Your AI. Your Mood. Your World.</p>
+            <div class="owner">
+                Created & Owned by ASHISH MAHTO 👑
+            </div>
+        </header>
+
+        <!-- MODE SELECTION -->
+        <div class="modes">
+
+            <div class="mode-card roast-card active"
+                 onclick="selectMode('roast', this)">
+                <h3>🔥 Hell Roast</h3>
+                <p>Savage Mode</p>
+            </div>
+
+            <div class="mode-card peace-card"
+                 onclick="selectMode('peaceful', this)">
+                <h3>🕊️ Peace</h3>
+                <p>Calm Mode</p>
+            </div>
+
+            <div class="mode-card bro-card"
+                 onclick="selectMode('bro', this)">
+                <h3>😎 Bro Chill</h3>
+                <p>Friendly Mode</p>
+            </div>
+
         </div>
 
-        <div class="worlds">
+        <!-- CHAT -->
+        <div class="chat-box" id="chatBox">
 
-            <div class="world-card roast-card active"
-                 onclick="setMode('roast',this)">
-                <strong>🔥 HELL ROAST</strong>
-                <span>Fire & Savage</span>
-            </div>
+            <div class="message ai-message">
+                🔥 Welcome to Roast Peace AI!
 
-            <div class="world-card peace-card"
-                 onclick="setMode('peaceful',this)">
-                <strong>🌿 PEACE</strong>
-                <span>Clouds & Calm</span>
-            </div>
+                I was created and owned by ASHISH MAHTO.
 
-            <div class="world-card bro-card"
-                 onclick="setMode('bro',this)">
-                <strong>😎 BRO CHILL</strong>
-                <span>Neon & Vibes</span>
+                Choose a mode and let's chat!
             </div>
 
         </div>
 
-        <div class="messages" id="messages">
-            <div class="message ai">
-                Welcome bro! Choose one of the animated worlds above and start chatting! 🔥
-            </div>
-        </div>
+        <form class="chat-form" id="chatForm">
 
-        <div class="input-area">
-            <input id="input"
-                   placeholder="Type your message..."
-                   autocomplete="off">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Talk to your AI bro..."
+                autocomplete="off"
+                required
+            >
 
-            <button class="send" onclick="sendMessage()">
-                SEND ➤
+            <button type="submit" id="sendButton">
+                SEND
             </button>
-        </div>
 
-        <div class="status" id="status">
-            🔥 Hell Roast mode activated!
-        </div>
+        </form>
+
+        <footer>
+            Roast Peace AI © 2026 | ASHISH MAHTO
+        </footer>
 
     </main>
 
-    <!-- RIGHT PEACE WORLD -->
-
-    <section class="side peace" id="peace">
-        <div class="side-content">
-            <h1>🌿 PEACE ZONE 🌿</h1>
-            <p>
-                Relax in a calm world.<br>
-                Kind words, positive energy, peaceful AI.
-            </p>
-        </div>
+    <!-- PEACEFUL WORLD -->
+    <section class="side peace" id="peaceWorld">
+        <h2 class="side-title">🌲 PEACEFUL WORLD 🌲</h2>
     </section>
 
 </div>
 
 <script>
 
-/* MODE SELECTION */
+/* =================================
+   FLOATING FEATHERS
+================================= */
 
-let currentMode = "roast";
+function createFeathers(worldId, amount) {
 
-function setMode(mode, card) {
-    currentMode = mode;
-
-    document.querySelectorAll(".world-card").forEach(c => {
-        c.classList.remove("active");
-    });
-
-    card.classList.add("active");
-
-    const status = document.getElementById("status");
-
-    if (mode === "roast") {
-        status.textContent = "🔥 Hell Roast mode activated!";
-    }
-    else if (mode === "peaceful") {
-        status.textContent = "🌿 Peaceful mode activated!";
-    }
-    else {
-        status.textContent = "😎 Bro Chill mode activated!";
-    }
-}
-
-/* CHAT MESSAGE DISPLAY */
-
-function addMessage(text, type) {
-    const messages = document.getElementById("messages");
-    const div = document.createElement("div");
-
-    div.className = "message " + type;
-    div.textContent = text;
-
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-}
-
-/* SEND MESSAGE TO FLASK */
-
-async function sendMessage() {
-    const input = document.getElementById("input");
-    const status = document.getElementById("status");
-
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    addMessage(message, "user");
-
-    input.value = "";
-    status.textContent = "AI is thinking...";
-
-    try {
-        const response = await fetch("/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: message,
-                mode: currentMode
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Server error");
-        }
-
-        addMessage(
-            data.response || data.reply || "AI returned an empty response.",
-            "ai"
-        );
-
-        status.textContent = "AI ready";
-
-    } catch (error) {
-        addMessage("Error: " + error.message, "ai");
-        status.textContent = "Something went wrong";
-    }
-}
-
-/* ENTER KEY SUPPORT */
-
-document.getElementById("input").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-});
-
-/* FLOATING FEATHERS */
-
-function createFeathers(worldId, count) {
     const world = document.getElementById(worldId);
 
-    for (let i = 0; i < count; i++) {
-        const feather = document.createElement("span");
+    for (let i = 0; i < amount; i++) {
+
+        const feather = document.createElement("div");
 
         feather.className = "feather";
-        feather.textContent = "🪶";
+        feather.innerHTML = "🪶";
 
         feather.style.left = Math.random() * 100 + "%";
 
-        feather.style.fontSize =
-            (Math.random() * 18 + 18) + "px";
-
         feather.style.animationDuration =
-            (Math.random() * 8 + 7) + "s";
+            (8 + Math.random() * 15) + "s";
 
         feather.style.animationDelay =
-            (Math.random() * 10) + "s";
+            (-Math.random() * 20) + "s";
+
+        feather.style.fontSize =
+            (15 + Math.random() * 20) + "px";
 
         world.appendChild(feather);
     }
 }
 
-createFeathers("hell", 20);
-createFeathers("peace", 20);
+createFeathers("hellWorld", 20);
+createFeathers("peaceWorld", 20);
+
+/* =================================
+   CHAT MODE
+================================= */
+
+let currentMode = "roast";
+
+function selectMode(mode, card) {
+
+    currentMode = mode;
+
+    document.querySelectorAll(".mode-card")
+        .forEach(element => {
+            element.classList.remove("active");
+        });
+
+    card.classList.add("active");
+}
+
+/* =================================
+   CHAT SYSTEM
+================================= */
+
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+const chatBox = document.getElementById("chatBox");
+const sendButton = document.getElementById("sendButton");
+
+function addMessage(text, className) {
+
+    const message = document.createElement("div");
+
+    message.className = "message " + className;
+
+    message.textContent = text;
+
+    chatBox.appendChild(message);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+chatForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const userMessage = messageInput.value.trim();
+
+    if (!userMessage) return;
+
+    addMessage(userMessage, "user-message");
+
+    messageInput.value = "";
+
+    sendButton.disabled = true;
+    sendButton.textContent = "...";
+
+    try {
+
+        const response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: userMessage,
+                mode: currentMode
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (data.response) {
+
+            addMessage(data.response, "ai-message");
+
+        } else if (data.reply) {
+
+            addMessage(data.reply, "ai-message");
+
+        } else {
+
+            addMessage(
+                "Bro, I received an unexpected response!",
+                "ai-message"
+            );
+
+        }
+
+    } catch (error) {
+
+        addMessage(
+            "Connection error! Please try again.",
+            "ai-message"
+        );
+
+    }
+
+    sendButton.disabled = false;
+    sendButton.textContent = "SEND";
+
+    messageInput.focus();
+
+});
 
 </script>
 
