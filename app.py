@@ -4,6 +4,7 @@ from chatbot import get_response
 
 app = Flask(__name__)
 
+
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -31,7 +32,7 @@ def chat():
 
     try:
         result = get_response(
-            user_message,
+            user_message.strip(),
             mode,
             memories
         )
@@ -41,8 +42,9 @@ def chat():
             "memory": result["memory"]
         })
 
-    except Exception as e:
-        print("Chat error:", e)
+    except Exception as error:
+        print("Chat error:", error)
+
         return jsonify({
             "reply": "Bro 😭 Something went wrong. Please try again!",
             "memory": ""
