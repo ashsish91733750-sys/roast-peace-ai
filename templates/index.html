@@ -4,620 +4,659 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Roast Peace AI — Your AI. Your Mood. Your World.">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/icon-192.png">
 <title>Roast Peace AI</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#080b12;--panel:#111722;--panel2:#1b2332;
+--border:#293246;--text:#f4f6fb;--muted:#9ca8ba;
+--accent:#8884ff;--orange:#ff6538;--green:#4ce0a0;
+}
+body{
+font-family:Arial,Helvetica,sans-serif;background:var(--bg);
+color:var(--text);min-height:100vh;overflow-x:hidden
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+.main-layout{
+display:grid;grid-template-columns:minmax(150px,1fr) minmax(500px,1000px) minmax(150px,1fr);
+min-height:100vh
+}
+.side{
+position:relative;min-height:100vh;overflow:hidden;
+background-size:cover;background-position:center
+}
+.hell{
+background-image:linear-gradient(#16080055,#10050088),
+url("https://images.unsplash.com/photo-1623059570754-5462839e76a7?auto=format&fit=crop&w=1800&q=80")
+}
+.peace{
+background-image:linear-gradient(#00150a33,#00150a66),
+url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85")
+}
+.side-title{
+position:relative;z-index:3;text-align:center;padding:30px 8px;
+font-size:clamp(18px,2vw,29px);text-shadow:0 0 20px black
+}
+.hell .side-title{color:#ff9862}
+.peace .side-title{color:#a5ffca}
+.feather{
+position:absolute;z-index:2;pointer-events:none;font-size:24px;
+opacity:.8;animation:featherFloat linear infinite
+}
+.hell .feather{filter:drop-shadow(0 0 8px orange)}
+.peace .feather{filter:drop-shadow(0 0 8px lightgreen)}
+@keyframes featherFloat{
+0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+10%{opacity:.8}
+50%{transform:translateY(50vh) rotate(180deg)}
+90%{opacity:.8}
+100%{transform:translateY(-15vh) rotate(360deg);opacity:0}
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #080b12;
-    color: white;
-    min-height: 100vh;
-    overflow-x: hidden;
+/* APP */
+.center{
+position:relative;z-index:5;display:flex;min-height:100vh;
+background:#090d15;box-shadow:0 0 45px #000
 }
-
-.main-layout {
-    display: grid;
-    grid-template-columns: 1fr minmax(340px, 620px) 1fr;
-    min-height: 100vh;
+.sidebar{
+width:245px;flex-shrink:0;background:#0d121c;
+border-right:1px solid #20283a;padding:14px;
+display:flex;flex-direction:column;gap:12px;
+transition:width .2s
 }
-
-/* =================================
-   SIDE WORLDS
-================================= */
-
-.side {
-    position: relative;
-    min-height: 100vh;
-    overflow: hidden;
-    background-size: cover;
-    background-position: center;
+.sidebar.hidden{display:none}
+.side-top{display:flex;align-items:center;justify-content:space-between}
+.brand-mini{font-weight:bold;font-size:17px}
+.icon-btn{
+width:38px;height:38px;border:1px solid transparent;
+border-radius:11px;background:transparent;color:#c3cada;
+display:inline-flex;align-items:center;justify-content:center;
+font-size:19px;transition:.2s
 }
-
-.hell {
-    background:
-        linear-gradient(
-            rgba(15, 0, 0, 0.30),
-            rgba(20, 0, 0, 0.60)
-        ),
-        url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23");
-
-    background-size: cover;
-    background-position: center;
+.icon-btn:hover{background:#20283a;border-color:#303b50}
+.new-chat{
+width:100%;padding:12px;border-radius:12px;
+background:#1a2232;border:1px solid #303b50;
+text-align:left;font-weight:bold
 }
-
-.peace {
-    background:
-        linear-gradient(
-            rgba(0, 15, 10, 0.15),
-            rgba(0, 20, 10, 0.40)
-        ),
-        url("https://images.unsplash.com/photo-1448375240586-882707db888b");
-
-    background-size: cover;
-    background-position: center;
+.new-chat:hover{background:#252f44}
+.history-label{font-size:12px;color:var(--muted);padding:5px}
+.history-list{overflow:auto;flex:1}
+.history-item{
+width:100%;text-align:left;border:0;background:transparent;
+padding:10px;border-radius:9px;font-size:13px;color:#cbd3df;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
+.history-item:hover,.history-item.active{background:#20283a}
+.sidebar-bottom{border-top:1px solid #242c3d;padding-top:12px}
+.memory-status{font-size:12px;color:#9ca8ba;padding:7px}
 
-.side::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+.chat-main{
+flex:1;min-width:0;display:flex;flex-direction:column;
+min-height:100vh;position:relative
 }
-
-.hell::after {
-    background: linear-gradient(
-        180deg,
-        rgba(255, 50, 0, 0.08),
-        rgba(0, 0, 0, 0.20)
-    );
+.topbar{
+height:62px;padding:10px 18px;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid #20283a;
+background:#0b1019;gap:10px
 }
-
-.peace::after {
-    background: linear-gradient(
-        180deg,
-        rgba(0, 150, 100, 0.05),
-        rgba(0, 0, 0, 0.10)
-    );
+.top-left,.top-right{display:flex;align-items:center;gap:8px}
+.top-title{font-weight:bold;font-size:15px}
+.top-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.install-btn{
+border:1px solid #4c4c87;background:#252345;
+border-radius:10px;padding:9px 12px;font-size:12px
 }
-
-.side-title {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    padding: 30px 10px;
-    font-size: 30px;
-    font-weight: bold;
-    text-shadow: 0 0 20px black;
+.install-btn:hover{background:#353263}
+.mode-strip{
+display:flex;gap:8px;padding:12px 18px;justify-content:center;
+border-bottom:1px solid #1d2535;flex-wrap:wrap
 }
-
-.hell .side-title {
-    color: #ff8a43;
-    text-shadow: 0 0 20px #ff2600;
+.mode-card{
+padding:9px 13px;border-radius:12px;border:1px solid #30394b;
+background:#141b28;font-size:12px;font-weight:bold;transition:.2s
 }
+.mode-card:hover{transform:translateY(-2px)}
+.mode-card.active.roast{border-color:#ff6538;background:#3b180f;color:#ffad86}
+.mode-card.active.peace{border-color:#4ce0a0;background:#103022;color:#a5ffd1}
+.mode-card.active.bro{border-color:#8884ff;background:#242243;color:#c6c4ff}
 
-.peace .side-title {
-    color: #a5ffca;
-    text-shadow: 0 0 20px #008c55;
+.chat-box{
+flex:1;overflow-y:auto;padding:25px 22px 35px;
+scroll-behavior:smooth
 }
-
-/* =================================
-   FLOATING FEATHERS
-   PRESERVED ANIMATION
-================================= */
-
-.feather {
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    font-size: 24px;
-    opacity: 0.8;
-    animation: featherFloat linear infinite;
+.welcome{
+max-width:640px;margin:10vh auto 25px;text-align:center
 }
-
-.hell .feather {
-    filter: drop-shadow(0 0 8px orange);
+.welcome-logo{
+font-size:clamp(27px,4vw,40px);font-weight:900;
+background:linear-gradient(90deg,#ff6538,#fff,#4ce0a0);
+-webkit-background-clip:text;background-clip:text;color:transparent
 }
-
-.peace .feather {
-    filter: drop-shadow(0 0 8px lightgreen);
+.welcome p{color:#a5afbf;margin-top:12px;font-size:14px}
+.welcome-owner{color:#ffd36a!important;font-size:12px!important}
+.suggestions{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px
 }
-
-@keyframes featherFloat {
-    0% {
-        transform: translateY(110vh) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.8;
-    }
-
-    50% {
-        transform: translateY(50vh) rotate(180deg);
-    }
-
-    90% {
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: translateY(-15vh) rotate(360deg);
-        opacity: 0;
-    }
+.suggestion{
+padding:13px;border:1px solid #283248;background:#121a27;
+border-radius:13px;text-align:left;color:#dbe2ed;font-size:13px
 }
-
-/* =================================
-   CENTER CHAT AREA
-================================= */
-
-.center {
-    position: relative;
-    z-index: 5;
-    background: rgba(8, 11, 20, 0.97);
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    box-shadow: 0 0 40px black;
+.suggestion:hover{background:#202a3d}
+.message-row{display:flex;margin:18px auto;max-width:760px;gap:12px}
+.avatar{
+width:32px;height:32px;flex-shrink:0;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+background:#252d41;font-size:15px
 }
-
-header {
-    text-align: center;
-    margin-bottom: 20px;
+.message-content{flex:1;min-width:0;padding-top:5px}
+.message-name{font-size:12px;font-weight:bold;color:#aebbd0;margin-bottom:9px}
+.message-text{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.user-row .message-content{
+background:#1c2638;padding:13px 15px;border-radius:15px
 }
-
-header h1 {
-    font-size: 36px;
-    background: linear-gradient(
-        90deg,
-        #ff5722,
-        #ffffff,
-        #53e8a4
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.user-row .message-name{display:none}
+.ai-row .avatar{background:linear-gradient(135deg,#ff6538,#7777ff)}
+.actions{display:flex;gap:5px;margin-top:10px}
+.actions button{
+background:transparent;border:1px solid transparent;
+color:#9ca8ba;padding:5px 8px;border-radius:7px;font-size:12px
 }
+.actions button:hover{background:#20283a;border-color:#303b50}
+.typing{color:#a5afbf;font-size:13px;padding:12px}
 
-header p {
-    color: #aaa;
-    margin-top: 8px;
+/* COMPOSER */
+.composer-area{padding:12px 18px 15px;background:#090d15}
+.composer{
+max-width:800px;margin:auto;background:#151c29;
+border:1px solid #354057;border-radius:20px;padding:10px 12px;
+box-shadow:0 5px 25px #0005
 }
-
-.owner {
-    margin-top: 8px;
-    color: #ffd36a;
-    font-size: 13px;
+.composer:focus-within{border-color:#7777d9}
+#messageInput{
+width:100%;resize:none;min-height:45px;max-height:180px;
+border:0;outline:0;background:transparent;color:white;
+padding:10px 7px;font-size:15px
 }
-
-/* =================================
-   MODE CARDS
-================================= */
-
-.modes {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
+.composer-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools-left,.tools-right{display:flex;gap:5px;align-items:center}
+.tool-btn{
+background:transparent;border:1px solid transparent;
+border-radius:10px;padding:8px 10px;color:#aeb9cc;font-size:13px
 }
-
-.mode-card {
-    border: 1px solid #333;
-    border-radius: 14px;
-    padding: 15px 8px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.3s;
-    background: #141824;
+.tool-btn:hover{background:#252e40}
+.tool-btn.active{color:#a9a5ff;background:#262345;border-color:#514e85}
+.send-btn{
+width:39px;height:39px;border:0;border-radius:12px;
+background:linear-gradient(135deg,#ff6538,#7777ff);
+font-size:19px;font-weight:bold
 }
-
-.mode-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 20px #555;
+.send-btn:disabled{opacity:.5;cursor:wait}
+#fileInput{display:none}
+.attachment-name{font-size:11px;color:#a5afbf;padding:5px}
+.footer-note{text-align:center;color:#737f91;font-size:10px;margin-top:10px}
+.mobile-sidebar-close{display:none}
+.toast{
+position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+padding:12px 18px;background:#293348;border:1px solid #47546b;
+border-radius:12px;font-size:13px;z-index:99;display:none
 }
-
-.mode-card h3 {
-    font-size: 15px;
-    margin-bottom: 6px;
+@media(max-width:1050px){
+.main-layout{grid-template-columns:130px minmax(0,1fr) 130px}
+.sidebar{width:210px}
 }
-
-.mode-card p {
-    font-size: 11px;
-    color: #aaa;
+@media(max-width:750px){
+.main-layout{grid-template-columns:1fr}
+.side{min-height:95px;height:95px}
+.center{min-height:calc(100vh - 190px)}
+.sidebar{
+position:absolute;z-index:20;left:0;top:0;bottom:0;
+width:260px;box-shadow:20px 0 50px #0009
 }
-
-.roast-card {
-    border-color: #ff5722;
+.mobile-sidebar-close{display:inline-flex}
+.topbar{padding:8px 10px}
+.top-title{font-size:13px}
+.install-btn{padding:8px;font-size:10px}
+.chat-box{padding:15px 12px}
+.composer-area{padding:8px}
+.mode-strip{padding:8px}
+.mode-card{padding:8px;font-size:11px}
+.suggestions{grid-template-columns:1fr}
 }
-
-.roast-card:hover,
-.roast-card.active {
-    background: #3b150e;
-    box-shadow: 0 0 20px #ff4500;
-}
-
-.peace-card {
-    border-color: #2edc91;
-}
-
-.peace-card:hover,
-.peace-card.active {
-    background: #0d3022;
-    box-shadow: 0 0 20px #00aa66;
-}
-
-.bro-card {
-    border-color: #7c83ff;
-}
-
-.bro-card:hover,
-.bro-card.active {
-    background: #202044;
-    box-shadow: 0 0 20px #7777ff;
-}
-
-/* =================================
-   CHAT BOX
-================================= */
-
-.chat-box {
-    flex: 1;
-    min-height: 300px;
-    max-height: 55vh;
-    overflow-y: auto;
-    background: #0c101a;
-    border: 1px solid #292f40;
-    border-radius: 15px;
-    padding: 15px;
-}
-
-.message {
-    padding: 12px 15px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.user-message {
-    background: #252e46;
-    margin-left: 15%;
-}
-
-.ai-message {
-    background: #171d29;
-    border: 1px solid #2d3546;
-    margin-right: 10%;
-}
-
-.chat-form {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-#messageInput {
-    flex: 1;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid #343b50;
-    background: #141824;
-    color: white;
-    outline: none;
-    font-size: 15px;
-}
-
-#messageInput:focus {
-    border-color: #7c83ff;
-}
-
-#sendButton {
-    padding: 14px 20px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #ff5722, #6c63ff);
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#sendButton:hover {
-    opacity: 0.85;
-}
-
-#sendButton:disabled {
-    opacity: 0.5;
-    cursor: wait;
-}
-
-footer {
-    text-align: center;
-    margin-top: 18px;
-    font-size: 12px;
-    color: #777;
-}
-
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
-
-@media (max-width: 900px) {
-    .main-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .side {
-        min-height: 180px;
-    }
-
-    .center {
-        min-height: 85vh;
-    }
-
-    .chat-box {
-        max-height: 60vh;
-    }
-
-    .side-title {
-        font-size: 25px;
-    }
-}
-
-@media (max-width: 450px) {
-    .center {
-        padding: 15px;
-    }
-
-    header h1 {
-        font-size: 29px;
-    }
-
-    .mode-card h3 {
-        font-size: 12px;
-    }
-
-    .mode-card p {
-        font-size: 10px;
-    }
+@media(max-width:420px){
+.side-title{font-size:19px;padding:20px}
+.top-sub{display:none}
+.mode-card{font-size:10px;padding:7px}
+.message-text{font-size:14px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="main-layout">
 
-    <!-- HELL ROAST WORLD -->
-    <section class="side hell" id="hellWorld">
-        <h2 class="side-title">🔥 HELL ROAST 🔥</h2>
-    </section>
+<section class="side hell" id="hellWorld">
+<h2 class="side-title">🔥 HELL ROAST 🔥</h2>
+</section>
 
-    <!-- CHATBOT CENTER -->
-    <main class="center">
+<main class="center">
 
-        <header>
-            <h1>ROAST PEACE AI</h1>
-            <p>Your AI. Your Mood. Your World.</p>
-            <div class="owner">
-                Created & Owned by ASHISH MAHTO 👑
-            </div>
-        </header>
-
-        <!-- MODE SELECTION -->
-        <div class="modes">
-
-            <div class="mode-card roast-card active"
-                 onclick="selectMode('roast', this)">
-                <h3>🔥 Hell Roast</h3>
-                <p>Savage Mode</p>
-            </div>
-
-            <div class="mode-card peace-card"
-                 onclick="selectMode('peaceful', this)">
-                <h3>🕊️ Peace</h3>
-                <p>Calm Mode</p>
-            </div>
-
-            <div class="mode-card bro-card"
-                 onclick="selectMode('bro', this)">
-                <h3>😎 Bro Chill</h3>
-                <p>Friendly Mode</p>
-            </div>
-
-        </div>
-
-        <!-- CHAT -->
-        <div class="chat-box" id="chatBox">
-
-            <div class="message ai-message">
-                🔥 Welcome to Roast Peace AI!
-
-                I was created and owned by ASHISH MAHTO.
-
-                Choose a mode and let's chat!
-            </div>
-
-        </div>
-
-        <form class="chat-form" id="chatForm">
-
-            <input
-                type="text"
-                id="messageInput"
-                placeholder="Talk to your AI bro..."
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit" id="sendButton">
-                SEND
-            </button>
-
-        </form>
-
-        <footer>
-            Roast Peace AI © 2026 | ASHISH MAHTO
-        </footer>
-
-    </main>
-
-    <!-- PEACEFUL WORLD -->
-    <section class="side peace" id="peaceWorld">
-        <h2 class="side-title">🌲 PEACEFUL WORLD 🌲</h2>
-    </section>
-
+<aside class="sidebar" id="sidebar">
+<div class="side-top">
+<div class="brand-mini">🔥 Roast Peace AI</div>
+<button class="icon-btn mobile-sidebar-close" onclick="toggleSidebar()" title="Close sidebar">×</button>
 </div>
 
+<button class="new-chat" onclick="newChat()">＋ &nbsp; New chat</button>
+
+<input id="historySearch" placeholder="🔎 Search chats..."
+style="width:100%;padding:10px;border-radius:10px;background:#151c29;border:1px solid #30394b;color:white">
+
+<div class="history-label">Recent conversations</div>
+<div class="history-list" id="historyList"></div>
+
+<div class="sidebar-bottom">
+<button class="tool-btn" onclick="clearMemory()">🧠 Clear saved memory</button>
+<div class="memory-status" id="memoryStatus">Browser memory enabled</div>
+</div>
+</aside>
+
+<section class="chat-main">
+
+<div class="topbar">
+<div class="top-left">
+<button class="icon-btn" onclick="toggleSidebar()" title="Toggle sidebar">☰</button>
+<div>
+<div class="top-title">Roast Peace AI</div>
+<div class="top-sub">Your AI. Your Mood. Your World.</div>
+</div>
+</div>
+<div class="top-right">
+<button class="install-btn" id="installButton">⬇ Install app</button>
+</div>
+</div>
+
+<div class="mode-strip">
+<button class="mode-card active roast" onclick="selectMode('roast',this)">🔥 Hell Roast</button>
+<button class="mode-card peace" onclick="selectMode('peaceful',this)">🕊 Peace</button>
+<button class="mode-card bro" onclick="selectMode('bro',this)">😎 Bro Chill</button>
+</div>
+
+<div class="chat-box" id="chatBox">
+<div class="welcome" id="welcome">
+<div class="welcome-logo">ROAST PEACE AI</div>
+<p>Your AI. Your Mood. Your World.</p>
+<p class="welcome-owner">Created & Owned by ASHISH MAHTO 👑</p>
+<p>What's on your mind today?</p>
+
+<div class="suggestions">
+<button class="suggestion" onclick="useSuggestion('Roast me in Hell Roast mode 🔥')">🔥 Give me a savage roast</button>
+<button class="suggestion" onclick="useSuggestion('Help me relax and think peacefully')">🕊 Help me find peace</button>
+<button class="suggestion" onclick="useSuggestion('Talk to me like my friendly bro')">😎 Bro, let's chill</button>
+<button class="suggestion" onclick="useSuggestion('Tell me something amazing')">✨ Surprise me</button>
+</div>
+</div>
+</div>
+
+<div class="composer-area">
+<form class="composer" id="chatForm">
+<textarea id="messageInput" placeholder="Message Roast Peace AI..." rows="1" required></textarea>
+
+<div class="attachment-name" id="attachmentName"></div>
+
+<div class="composer-tools">
+<div class="tools-left">
+<button type="button" class="tool-btn" id="attachButton" title="Attach file">＋ Attach</button>
+<input type="file" id="fileInput" accept=".txt,.pdf,.doc,.docx,.png,.jpg,.jpeg">
+<button type="button" class="tool-btn" id="voiceButton" title="Voice input">🎙 Voice</button>
+<button type="button" class="tool-btn" id="searchButton" title="Web search mode">🌐 Search</button>
+</div>
+<div class="tools-right">
+<button type="submit" class="send-btn" id="sendButton" title="Send message">↑</button>
+</div>
+</div>
+</form>
+<div class="footer-note">AI can make mistakes. Check important information. | Roast Peace AI © 2026</div>
+</div>
+
+</section>
+</main>
+
+<section class="side peace" id="peaceWorld">
+<h2 class="side-title">🌲 PEACEFUL WORLD 🌲</h2>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
+/* FEATHERS: original floating animation retained */
+function createFeathers(worldId,amount){
+const world=document.getElementById(worldId);
+for(let i=0;i<amount;i++){
+const feather=document.createElement("div");
+feather.className="feather";
+feather.textContent="🪶";
+feather.style.left=Math.random()*100+"%";
+feather.style.animationDuration=(8+Math.random()*15)+"s";
+feather.style.animationDelay=(-Math.random()*20)+"s";
+feather.style.fontSize=(15+Math.random()*20)+"px";
+world.appendChild(feather);
+}
+}
+createFeathers("hellWorld",20);
+createFeathers("peaceWorld",20);
 
-/* =================================
-   FLOATING FEATHERS
-================================= */
-
-function createFeathers(worldId, amount) {
-
-    const world = document.getElementById(worldId);
-
-    for (let i = 0; i < amount; i++) {
-
-        const feather = document.createElement("div");
-
-        feather.className = "feather";
-        feather.innerHTML = "🪶";
-
-        feather.style.left = Math.random() * 100 + "%";
-
-        feather.style.animationDuration =
-            (8 + Math.random() * 15) + "s";
-
-        feather.style.animationDelay =
-            (-Math.random() * 20) + "s";
-
-        feather.style.fontSize =
-            (15 + Math.random() * 20) + "px";
-
-        world.appendChild(feather);
-    }
+/* MODE */
+let currentMode="roast";
+function selectMode(mode,button){
+currentMode=mode;
+document.querySelectorAll(".mode-card").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+showToast("Mode switched: "+mode);
 }
 
-createFeathers("hellWorld", 20);
-createFeathers("peaceWorld", 20);
+/* BROWSER MEMORY */
+const MEMORY_KEY="roastPeaceMemories";
+function getMemories(){
+try{return JSON.parse(localStorage.getItem(MEMORY_KEY)||"[]")}
+catch{return []}
+}
+function saveMemory(memory){
+if(!memory||typeof memory!=="string")return;
+let memories=getMemories();
+if(!memories.includes(memory))memories.unshift(memory);
+memories=memories.slice(0,30);
+localStorage.setItem(MEMORY_KEY,JSON.stringify(memories));
+document.getElementById("memoryStatus").textContent="Saved memories: "+memories.length;
+}
+function clearMemory(){
+if(confirm("Clear all saved browser memories?")){
+localStorage.removeItem(MEMORY_KEY);
+document.getElementById("memoryStatus").textContent="Browser memory cleared";
+showToast("Saved memories cleared");
+}
+}
+document.getElementById("memoryStatus").textContent="Saved memories: "+getMemories().length;
 
-/* =================================
-   CHAT MODE
-================================= */
+/* CONVERSATION HISTORY */
+const HISTORY_KEY="roastPeaceChatHistory";
+let conversations=[];
+let currentChatId=null;
+let lastUserMessage="";
 
-let currentMode = "roast";
-
-function selectMode(mode, card) {
-
-    currentMode = mode;
-
-    document.querySelectorAll(".mode-card")
-        .forEach(element => {
-            element.classList.remove("active");
-        });
-
-    card.classList.add("active");
+function loadHistory(){
+try{conversations=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]")}
+catch{conversations=[]}
+renderHistory();
+}
+function saveHistory(){
+localStorage.setItem(HISTORY_KEY,JSON.stringify(conversations.slice(0,50)));
+renderHistory();
+}
+function createConversation(){
+return {id:Date.now().toString(),title:"New chat",messages:[]};
+}
+function newChat(){
+currentChatId=Date.now().toString();
+conversations.unshift({id:currentChatId,title:"New chat",messages:[]});
+chatBox.innerHTML="";
+showWelcome();
+saveHistory();
+messageInput.focus();
+}
+function showWelcome(){
+chatBox.innerHTML=`
+<div class="welcome" id="welcome">
+<div class="welcome-logo">ROAST PEACE AI</div>
+<p>Your AI. Your Mood. Your World.</p>
+<p class="welcome-owner">Created & Owned by ASHISH MAHTO 👑</p>
+<p>What's on your mind today?</p>
+<div class="suggestions">
+<button class="suggestion" onclick="useSuggestion('Roast me in Hell Roast mode 🔥')">🔥 Give me a savage roast</button>
+<button class="suggestion" onclick="useSuggestion('Help me relax and think peacefully')">🕊 Help me find peace</button>
+<button class="suggestion" onclick="useSuggestion('Talk to me like my friendly bro')">😎 Bro, let's chill</button>
+<button class="suggestion" onclick="useSuggestion('Tell me something amazing')">✨ Surprise me</button>
+</div></div>`;
+}
+function getCurrentChat(){
+let chat=conversations.find(c=>c.id===currentChatId);
+if(!chat){
+chat=createConversation();
+currentChatId=chat.id;
+conversations.unshift(chat);
+}
+return chat;
+}
+function renderHistory(){
+const list=document.getElementById("historyList");
+const filter=(document.getElementById("historySearch").value||"").toLowerCase();
+list.innerHTML="";
+conversations.filter(c=>c.title.toLowerCase().includes(filter)).slice(0,50).forEach(c=>{
+const button=document.createElement("button");
+button.className="history-item"+(c.id===currentChatId?" active":"");
+button.textContent="💬 "+c.title;
+button.onclick=()=>openChat(c.id);
+list.appendChild(button);
+});
+}
+function openChat(id){
+currentChatId=id;
+const chat=conversations.find(c=>c.id===id);
+chatBox.innerHTML="";
+if(!chat||!chat.messages.length){showWelcome();return}
+chat.messages.forEach(m=>renderMessage(m.text,m.role,false));
+renderHistory();
+}
+function addToHistory(role,text){
+const chat=getCurrentChat();
+chat.messages.push({role,text});
+if(chat.title==="New chat"&&role==="user"){
+chat.title=text.slice(0,35)+(text.length>35?"…":"");
+}
+saveHistory();
+}
+function toggleSidebar(){
+document.getElementById("sidebar").classList.toggle("hidden");
 }
 
-/* =================================
-   CHAT SYSTEM
-================================= */
-
-const chatForm = document.getElementById("chatForm");
-const messageInput = document.getElementById("messageInput");
-const chatBox = document.getElementById("chatBox");
-const sendButton = document.getElementById("sendButton");
-
-function addMessage(text, className) {
-
-    const message = document.createElement("div");
-
-    message.className = "message " + className;
-
-    message.textContent = text;
-
-    chatBox.appendChild(message);
-
-    chatBox.scrollTop = chatBox.scrollHeight;
+/* MESSAGE RENDERING */
+function renderMessage(text,role,actions=true){
+const row=document.createElement("div");
+row.className="message-row "+(role==="user"?"user-row":"ai-row");
+const avatar=document.createElement("div");
+avatar.className="avatar";
+avatar.textContent=role==="user"?"👤":"🔥";
+const content=document.createElement("div");
+content.className="message-content";
+const name=document.createElement("div");
+name.className="message-name";
+name.textContent=role==="user"?"You":"Roast Peace AI";
+const body=document.createElement("div");
+body.className="message-text";
+body.textContent=text;
+content.append(name,body);
+if(role==="assistant"&&actions){
+const actionBar=document.createElement("div");
+actionBar.className="actions";
+const copy=document.createElement("button");
+copy.textContent="📋 Copy";
+copy.onclick=()=>copyText(text);
+const retry=document.createElement("button");
+retry.textContent="🔄 Regenerate";
+retry.onclick=()=>regenerateLast();
+actionBar.append(copy,retry);
+content.appendChild(actionBar);
+}
+row.append(avatar,content);
+chatBox.appendChild(row);
+chatBox.scrollTop=chatBox.scrollHeight;
+}
+function addMessage(text,role){
+renderMessage(text,role,true);
+addToHistory(role,text);
+}
+function copyText(text){
+navigator.clipboard.writeText(text).then(()=>showToast("Copied!")).catch(()=>showToast("Copy not supported"));
+}
+function useSuggestion(text){
+messageInput.value=text;
+chatForm.requestSubmit();
 }
 
-chatForm.addEventListener("submit", async function(event) {
+/* FILE PICKER */
+const fileInput=document.getElementById("fileInput");
+document.getElementById("attachButton").onclick=()=>fileInput.click();
+fileInput.onchange=()=>{
+const file=fileInput.files[0];
+if(!file)return;
+document.getElementById("attachmentName").textContent="Selected: "+file.name;
+showToast("File selected. File analysis needs backend support.");
+};
 
-    event.preventDefault();
+/* VOICE INPUT: Chrome Web Speech API where available */
+document.getElementById("voiceButton").onclick=()=>{
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){showToast("Voice input is not supported in this browser.");return}
+const recognition=new SpeechRecognition();
+recognition.lang="en-IN";
+recognition.interimResults=false;
+recognition.onresult=e=>{
+messageInput.value+=(messageInput.value?" ":"")+e.results[0][0].transcript;
+messageInput.focus();
+};
+recognition.onerror=()=>showToast("Microphone error. Check Chrome permissions.");
+recognition.start();
+showToast("Listening... speak now");
+};
 
-    const userMessage = messageInput.value.trim();
+/* SEARCH BUTTON: UI toggle, backend search must be added separately */
+let searchEnabled=false;
+document.getElementById("searchButton").onclick=function(){
+searchEnabled=!searchEnabled;
+this.classList.toggle("active",searchEnabled);
+showToast(searchEnabled?"Search mode selected. Live web search needs backend support.":"Search mode off");
+};
 
-    if (!userMessage) return;
+/* CHAT REQUEST: compatible with current Flask + chatbot memory API */
+const chatForm=document.getElementById("chatForm");
+const messageInput=document.getElementById("messageInput");
+const chatBox=document.getElementById("chatBox");
+const sendButton=document.getElementById("sendButton");
 
-    addMessage(userMessage, "user-message");
+let busy=false;
+chatForm.addEventListener("submit",async event=>{
+event.preventDefault();
+if(busy)return;
+const userMessage=messageInput.value.trim();
+if(!userMessage)return;
+lastUserMessage=userMessage;
+if(document.getElementById("welcome"))document.getElementById("welcome").remove();
+addMessage(userMessage,"user");
+messageInput.value="";
+document.getElementById("attachmentName").textContent="";
+sendButton.disabled=true;
+sendButton.textContent="…";
+busy=true;
+const typing=document.createElement("div");
+typing.className="typing";
+typing.textContent="Roast Peace AI is thinking…";
+chatBox.appendChild(typing);
+chatBox.scrollTop=chatBox.scrollHeight;
 
-    messageInput.value = "";
-
-    sendButton.disabled = true;
-    sendButton.textContent = "...";
-
-    try {
-
-        const response = await fetch("/chat", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                message: userMessage,
-                mode: currentMode
-            })
-
-        });
-
-        const data = await response.json();
-
-        if (data.response) {
-
-            addMessage(data.response, "ai-message");
-
-        } else if (data.reply) {
-
-            addMessage(data.reply, "ai-message");
-
-        } else {
-
-            addMessage(
-                "Bro, I received an unexpected response!",
-                "ai-message"
-            );
-
-        }
-
-    } catch (error) {
-
-        addMessage(
-            "Connection error! Please try again.",
-            "ai-message"
-        );
-
-    }
-
-    sendButton.disabled = false;
-    sendButton.textContent = "SEND";
-
-    messageInput.focus();
-
+try{
+const response=await fetch("/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+message:userMessage,
+mode:currentMode,
+memories:getMemories()
+})
+});
+const data=await response.json();
+typing.remove();
+if(!response.ok)throw new Error(data.error||"Server error");
+const reply=data.reply||data.response||"I received an empty reply.";
+addMessage(reply,"assistant");
+if(data.memory)saveMemory(data.memory);
+}catch(error){
+typing.remove();
+addMessage("Bro 😭 Connection error. Please try again!","assistant");
+console.error(error);
+}
+busy=false;
+sendButton.disabled=false;
+sendButton.textContent="↑";
+messageInput.focus();
 });
 
-</script>
+/* REGENERATE LAST MESSAGE */
+async function regenerateLast(){
+if(busy||!lastUserMessage)return;
+const chat=getCurrentChat();
+if(!chat)return;
+const lastAssistant=chat.messages.findLastIndex(m=>m.role==="assistant");
+if(lastAssistant>=0)chat.messages.splice(lastAssistant,1);
+chatBox.innerHTML="";
+chat.messages.forEach(m=>renderMessage(m.text,m.role,false));
+messageInput.value=lastUserMessage;
+chatForm.requestSubmit();
+}
 
+/* SEARCH HISTORY */
+document.getElementById("historySearch").addEventListener("input",renderHistory);
+
+/* INSTALL PWA */
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installButton");
+window.addEventListener("beforeinstallprompt",event=>{
+event.preventDefault();
+deferredInstallPrompt=event;
+});
+installButton.onclick=async()=>{
+if(deferredInstallPrompt){
+deferredInstallPrompt.prompt();
+const result=await deferredInstallPrompt.userChoice;
+showToast(result.outcome==="accepted"?"App installed!":"Install cancelled");
+deferredInstallPrompt=null;
+}else{
+showToast("Chrome menu ⋮ → Save and share → Install page as app");
+}
+};
+
+/* TOAST */
+function showToast(text){
+const toast=document.getElementById("toast");
+toast.textContent=text;
+toast.style.display="block";
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>toast.style.display="none",3000);
+}
+
+/* AUTO RESIZE INPUT */
+messageInput.addEventListener("input",()=>{
+messageInput.style.height="auto";
+messageInput.style.height=Math.min(messageInput.scrollHeight,180)+"px";
+});
+
+/* LOAD HISTORY + SERVICE WORKER */
+loadHistory();
+if(!currentChatId&&conversations.length){
+currentChatId=conversations[0].id;
+openChat(currentChatId);
+}
+if("serviceWorker"in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("/service-worker.js").catch(console.error);
+});
+}
+</script>
 </body>
 </html>
