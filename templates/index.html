@@ -31,6 +31,8 @@ body {
     min-height: 100vh;
 }
 
+/* SIDE WORLDS */
+
 .side {
     position: relative;
     min-height: 100vh;
@@ -41,14 +43,33 @@ body {
 
 .hell {
     background:
-        linear-gradient(rgba(15,0,0,.30),rgba(20,0,0,.60)),
-        url("https://images.unsplash.com/photo-1623059570754-5462839e76a7?auto=format&fit=crop&w=1800&q=80");
+        linear-gradient(rgba(15,0,0,.30), rgba(20,0,0,.60)),
+        url("https://images.unsplash.com/photo-1623059570754-5462839e76a7?auto=format&fit=crop&fm=jpg&w=1800&q=80");
+    background-size: cover;
+    background-position: center;
 }
 
 .peace {
     background:
-        linear-gradient(rgba(0,15,10,.15),rgba(0,20,10,.40)),
+        linear-gradient(rgba(0,15,10,.15), rgba(0,20,10,.40)),
         url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.side::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hell::after {
+    background: linear-gradient(180deg, rgba(255,50,0,.08), rgba(0,0,0,.20));
+}
+
+.peace::after {
+    background: linear-gradient(180deg, rgba(0,150,100,.05), rgba(0,0,0,.10));
 }
 
 .side-title {
@@ -70,6 +91,8 @@ body {
     color: #a5ffca;
     text-shadow: 0 0 20px #008c55;
 }
+
+/* FLOATING FEATHERS */
 
 .feather {
     position: absolute;
@@ -102,6 +125,8 @@ body {
     }
 }
 
+/* CENTER CHAT AREA */
+
 .center {
     position: relative;
     z-index: 5;
@@ -120,7 +145,7 @@ header {
 
 header h1 {
     font-size: 36px;
-    background: linear-gradient(90deg,#ff5722,#fff,#53e8a4);
+    background: linear-gradient(90deg, #ff5722, #fff, #53e8a4);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -137,9 +162,11 @@ header p {
     font-size: 13px;
 }
 
+/* MODE CARDS */
+
 .modes {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin-bottom: 20px;
 }
@@ -170,22 +197,30 @@ header p {
 }
 
 .roast-card { border-color: #ff5722; }
-.roast-card:hover,.roast-card.active {
+
+.roast-card:hover,
+.roast-card.active {
     background: #3b150e;
     box-shadow: 0 0 20px #ff4500;
 }
 
 .peace-card { border-color: #2edc91; }
-.peace-card:hover,.peace-card.active {
+
+.peace-card:hover,
+.peace-card.active {
     background: #0d3022;
     box-shadow: 0 0 20px #00aa66;
 }
 
 .bro-card { border-color: #7c83ff; }
-.bro-card:hover,.bro-card.active {
+
+.bro-card:hover,
+.bro-card.active {
     background: #202044;
     box-shadow: 0 0 20px #7777ff;
 }
+
+/* CHAT BOX */
 
 .chat-box {
     flex: 1;
@@ -244,38 +279,17 @@ header p {
     padding: 14px 20px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg,#ff5722,#6c63ff);
+    background: linear-gradient(135deg, #ff5722, #6c63ff);
     color: white;
     font-weight: bold;
     cursor: pointer;
 }
 
+#sendButton:hover { opacity: .85; }
+
 #sendButton:disabled {
     opacity: .5;
     cursor: wait;
-}
-
-.memory-tools {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    color: #aaa;
-    font-size: 12px;
-}
-
-.memory-tools button {
-    background: transparent;
-    border: 1px solid #343b50;
-    color: #ddd;
-    padding: 7px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.memory-tools button:hover {
-    border-color: #7c83ff;
 }
 
 footer {
@@ -285,19 +299,41 @@ footer {
     color: #777;
 }
 
+/* MEMORY STATUS */
+
+.memory-status {
+    text-align: center;
+    color: #8d96a9;
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 900px) {
-    .main-layout { grid-template-columns: 1fr; }
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
     .side { min-height: 180px; }
+
     .center { min-height: 85vh; }
+
     .chat-box { max-height: 60vh; }
+
     .side-title { font-size: 25px; }
 }
 
 @media (max-width: 450px) {
     .center { padding: 15px; }
+
     header h1 { font-size: 29px; }
+
     .mode-card h3 { font-size: 12px; }
+
     .mode-card p { font-size: 10px; }
+
+    #sendButton { padding: 14px; }
 }
 </style>
 </head>
@@ -306,10 +342,12 @@ footer {
 
 <div class="main-layout">
 
+    <!-- HELL ROAST WORLD -->
     <section class="side hell" id="hellWorld">
         <h2 class="side-title">🔥 HELL ROAST 🔥</h2>
     </section>
 
+    <!-- CHATBOT CENTER -->
     <main class="center">
 
         <header>
@@ -320,27 +358,32 @@ footer {
             </div>
         </header>
 
+        <!-- MODE SELECTION -->
         <div class="modes">
+
             <div class="mode-card roast-card active"
-                 onclick="selectMode('roast',this)">
+                 onclick="selectMode('roast', this)">
                 <h3>🔥 Hell Roast</h3>
                 <p>Savage Mode</p>
             </div>
 
             <div class="mode-card peace-card"
-                 onclick="selectMode('peaceful',this)">
+                 onclick="selectMode('peaceful', this)">
                 <h3>🕊️ Peace</h3>
                 <p>Calm Mode</p>
             </div>
 
             <div class="mode-card bro-card"
-                 onclick="selectMode('bro',this)">
+                 onclick="selectMode('bro', this)">
                 <h3>😎 Bro Chill</h3>
                 <p>Friendly Mode</p>
             </div>
+
         </div>
 
+        <!-- CHAT -->
         <div class="chat-box" id="chatBox">
+
             <div class="message ai-message">
                 🔥 Welcome to Roast Peace AI!
 
@@ -348,9 +391,11 @@ footer {
 
                 Choose a mode and let's chat!
             </div>
+
         </div>
 
         <form class="chat-form" id="chatForm">
+
             <input
                 type="text"
                 id="messageInput"
@@ -358,14 +403,15 @@ footer {
                 autocomplete="off"
                 required
             >
-            <button type="submit" id="sendButton">SEND</button>
+
+            <button type="submit" id="sendButton">
+                SEND
+            </button>
+
         </form>
 
-        <div class="memory-tools">
-            <span id="memoryStatus">🧠 Memories: 0</span>
-            <button type="button" id="clearMemoryButton">
-                Clear memories
-            </button>
+        <div class="memory-status" id="memoryStatus">
+            🧠 Browser memory is ready
         </div>
 
         <footer>
@@ -374,6 +420,7 @@ footer {
 
     </main>
 
+    <!-- PEACEFUL WORLD -->
     <section class="side peace" id="peaceWorld">
         <h2 class="side-title">🌲 PEACEFUL WORLD 🌲</h2>
     </section>
@@ -381,19 +428,31 @@ footer {
 </div>
 
 <script>
-/* FLOATING FEATHERS */
+
+/* =================================
+   FLOATING FEATHERS
+================================= */
 
 function createFeathers(worldId, amount) {
     const world = document.getElementById(worldId);
 
     for (let i = 0; i < amount; i++) {
         const feather = document.createElement("div");
+
         feather.className = "feather";
         feather.textContent = "🪶";
+
         feather.style.left = Math.random() * 100 + "%";
-        feather.style.animationDuration = (8 + Math.random() * 15) + "s";
-        feather.style.animationDelay = (-Math.random() * 20) + "s";
-        feather.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        feather.style.animationDuration =
+            (8 + Math.random() * 15) + "s";
+
+        feather.style.animationDelay =
+            (-Math.random() * 20) + "s";
+
+        feather.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
         world.appendChild(feather);
     }
 }
@@ -402,85 +461,85 @@ createFeathers("hellWorld", 20);
 createFeathers("peaceWorld", 20);
 
 
-/* CHAT MODE */
+/* =================================
+   CHAT MODE
+================================= */
 
 let currentMode = "roast";
 
 function selectMode(mode, card) {
     currentMode = mode;
 
-    document.querySelectorAll(".mode-card").forEach(element => {
-        element.classList.remove("active");
-    });
+    document.querySelectorAll(".mode-card")
+        .forEach(element => {
+            element.classList.remove("active");
+        });
 
     card.classList.add("active");
 }
 
 
-/* BROWSER MEMORY */
+/* =================================
+   BROWSER MEMORY
+================================= */
 
-const MEMORY_KEY = "roastPeaceAIMemories_v1";
+const MEMORY_KEY = "roastPeaceMemories";
+
+let savedMemories = [];
 
 function loadMemories() {
     try {
-        const data = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+        const stored = localStorage.getItem(MEMORY_KEY);
+        const parsed = stored ? JSON.parse(stored) : [];
 
-        return Array.isArray(data)
-            ? data.filter(item => typeof item === "string").slice(0, 30)
+        savedMemories = Array.isArray(parsed)
+            ? parsed.filter(item => typeof item === "string").slice(0, 30)
             : [];
+
     } catch (error) {
-        console.error("Could not load memories:", error);
-        return [];
+        savedMemories = [];
     }
-}
-
-let savedMemories = loadMemories();
-
-function updateMemoryStatus() {
-    document.getElementById("memoryStatus").textContent =
-        "🧠 Memories: " + savedMemories.length;
 }
 
 function saveMemory(memory) {
-    if (typeof memory !== "string") return;
-
-    const cleaned = memory.trim().slice(0, 250);
-    if (!cleaned) return;
-
-    const exists = savedMemories.some(
-        item => item.toLowerCase() === cleaned.toLowerCase()
-    );
-
-    if (exists) return;
-
-    savedMemories.push(cleaned);
-    savedMemories = savedMemories.slice(-30);
-
-    try {
-        localStorage.setItem(MEMORY_KEY, JSON.stringify(savedMemories));
-        updateMemoryStatus();
-    } catch (error) {
-        console.error("Could not save memory:", error);
-    }
-}
-
-updateMemoryStatus();
-
-
-/* CLEAR MEMORY */
-
-document.getElementById("clearMemoryButton").addEventListener("click", () => {
-    if (!confirm("Do you want to permanently clear your saved AI memories?")) {
+    if (typeof memory !== "string" || !memory.trim()) {
         return;
     }
 
-    savedMemories = [];
-    localStorage.removeItem(MEMORY_KEY);
-    updateMemoryStatus();
-});
+    const cleanedMemory = memory.trim();
+
+    if (!savedMemories.includes(cleanedMemory)) {
+        savedMemories.unshift(cleanedMemory);
+        savedMemories = savedMemories.slice(0, 30);
+
+        try {
+            localStorage.setItem(
+                MEMORY_KEY,
+                JSON.stringify(savedMemories)
+            );
+
+            updateMemoryStatus();
+
+        } catch (error) {
+            console.error("Could not save browser memory:", error);
+        }
+    }
+}
+
+function updateMemoryStatus() {
+    const status = document.getElementById("memoryStatus");
+
+    status.textContent =
+        "🧠 " + savedMemories.length + " memories saved in this browser";
+}
+
+loadMemories();
+updateMemoryStatus();
 
 
-/* CHAT SYSTEM */
+/* =================================
+   CHAT SYSTEM
+================================= */
 
 const chatForm = document.getElementById("chatForm");
 const messageInput = document.getElementById("messageInput");
@@ -489,8 +548,10 @@ const sendButton = document.getElementById("sendButton");
 
 function addMessage(text, className) {
     const message = document.createElement("div");
+
     message.className = "message " + className;
     message.textContent = text;
+
     chatBox.appendChild(message);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -499,20 +560,24 @@ chatForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const userMessage = messageInput.value.trim();
+
     if (!userMessage) return;
 
     addMessage(userMessage, "user-message");
 
     messageInput.value = "";
+
     sendButton.disabled = true;
     sendButton.textContent = "...";
 
     try {
         const response = await fetch("/chat", {
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 message: userMessage,
                 mode: currentMode,
@@ -523,21 +588,27 @@ chatForm.addEventListener("submit", async function(event) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Chat request failed");
+            throw new Error(data.reply || data.error || "Server error");
         }
 
-        addMessage(data.reply || "I couldn't generate a reply.", "ai-message");
+        addMessage(
+            data.reply || "Bro, I couldn't generate a reply!",
+            "ai-message"
+        );
 
-        if (data.memory) {
+        // Save the new memory returned by the backend.
+        if (typeof data.memory === "string" && data.memory.trim()) {
             saveMemory(data.memory);
         }
 
     } catch (error) {
         console.error("Chat error:", error);
+
         addMessage(
-            "Connection error! Please try again.",
+            "Bro 😭 Connection error! Please try again.",
             "ai-message"
         );
+
     } finally {
         sendButton.disabled = false;
         sendButton.textContent = "SEND";
@@ -546,14 +617,19 @@ chatForm.addEventListener("submit", async function(event) {
 });
 
 
-/* PWA SERVICE WORKER */
+/* =================================
+   PWA SERVICE WORKER
+================================= */
 
 if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
+    window.addEventListener("load", function() {
         navigator.serviceWorker.register("/service-worker.js")
-            .catch(error => console.error("Service worker error:", error));
+            .catch(function(error) {
+                console.log("Service worker registration failed:", error);
+            });
     });
 }
+
 </script>
 
 </body>
