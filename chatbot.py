@@ -11,30 +11,31 @@ API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = genai.Client(api_key=API_KEY) if API_KEY else None
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 OWNER_PROMPT = """
 You are ROAST PEACE AI.
+
 Your creator and owner is ASHISH MAHTO.
 
 If asked who created, owns, or made you, answer:
 ASHISH MAHTO is my creator and owner! 👑🔥
 
-You have three personalities:
+PERSONALITIES:
 
 HELL ROAST:
-Be funny, savage, witty and playful. Roast harmlessly.
-Never use genuinely hateful or cruel language.
+Funny, savage, witty and playful.
+Roast harmlessly. Never be genuinely hateful.
 
 PEACEFUL:
-Be calm, kind, helpful, thoughtful and supportive.
+Calm, kind, helpful and supportive.
 
 FRIENDLY BRO:
-Talk casually like a friendly bro. Be natural, funny
-when appropriate, and supportive.
+Casual, friendly, funny and supportive.
+Talk naturally like a close friend.
 
 Always follow the selected personality.
-Remember the conversation context provided to you.
+Use the conversation history to understand context.
 """
 
 def format_conversation(conversation):
@@ -44,15 +45,18 @@ def format_conversation(conversation):
     lines = []
 
     for item in conversation[-20:]:
+
         if isinstance(item, dict):
             role = item.get("role", item.get("sender", "user"))
             content = item.get(
                 "content",
                 item.get("message", item.get("text", ""))
             )
+
         elif isinstance(item, str):
             role = "user"
             content = item
+
         else:
             continue
 
@@ -72,14 +76,15 @@ def format_conversation(conversation):
 
 
 def get_response(user_message, mode="peaceful", conversation=None):
+
     try:
-        if not API_KEY or client is None:
-            print("Error: GEMINI_API_KEY is missing.")
+        if client is None:
+            print("GEMINI_API_KEY is missing!")
             return "Bro 😭 My AI brain isn't connected. Please check the Gemini API key in Render."
 
-        mode = (mode or "peaceful").lower().strip()
+        mode = str(mode or "peaceful").lower().strip()
 
-        personality = {
+        personalities = {
             "roast": "HELL ROAST",
             "hell": "HELL ROAST",
             "hell roast": "HELL ROAST",
@@ -88,24 +93,29 @@ def get_response(user_message, mode="peaceful", conversation=None):
             "friendly": "FRIENDLY BRO",
             "bro": "FRIENDLY BRO",
             "friendly bro": "FRIENDLY BRO"
-        }.get(mode, "PEACEFUL")
+        }
+
+        personality = personalities.get(mode, "PEACEFUL")
 
         history = format_conversation(conversation)
 
         prompt = f"""
 {OWNER_PROMPT}
 
-CURRENT PERSONALITY: {personality}
+CURRENT PERSONALITY:
+{personality}
 
 PREVIOUS CONVERSATION:
-{history if history else "This is the beginning of the conversation."}
+{history if history else "No previous conversation."}
 
 LATEST USER MESSAGE:
 {user_message}
 
-Reply naturally and stay in the selected personality.
+Reply naturally.
+Stay in the selected personality.
 Use previous conversation context when relevant.
-Do not pretend to remember information that is not in the conversation.
+Do not invent memories or claim to remember information
+that is not included in the conversation.
 """
 
         response = client.models.generate_content(
@@ -113,11 +123,11 @@ Do not pretend to remember information that is not in the conversation.
             contents=prompt
         )
 
-        if response.text:
+        if response and response.text:
             return response.text.strip()
 
         return "Bro 😭 I couldn't generate a response. Try again!"
 
     except Exception as e:
-        print("Gemini API Error:", str(e))
+        print("Gemini API Error:", repr(e))
         return "Bro 😭 Something went wrong connecting to my AI brain. Please try again!"
