@@ -38,8 +38,124 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 @media(max-width:760px){.app{display:flex;flex-direction:column;padding:8px;gap:8px}.sidebar{min-height:auto;padding:10px;display:grid;grid-template-columns:1fr auto;gap:8px;border-radius:17px}.brand{border:0;padding:0;text-align:left;display:flex;align-items:center;gap:8px}.brand .crown{font-size:24px}.brand-name{font-size:17px}.tagline{display:none}.nav{display:flex;grid-column:1/-1;overflow:auto;gap:5px}.nav button{padding:8px 10px;white-space:nowrap;font-size:11px}.nav button span{font-size:15px;width:auto}.current-mood,.owner-card{display:none}.center{min-height:calc(100vh - 100px);padding:0}.topline{min-height:36px}.hero{padding:5px 0 10px}.hero-crown{font-size:26px}h1{font-size:clamp(34px,9vw,54px)}.hero-tag{font-size:11px;padding:6px 13px}.stage{min-height:360px;max-height:none;padding:10px 9px 12px;border-radius:20px}.mascot-wrap{top:8%;height:58%;width:52%}.mode-callout{top:25%;font-size:17px}.mode-callout.left{left:2%}.mode-callout.right{right:2%}.mode-callout small{font-size:9px}.greeting{min-width:80%;padding:9px 12px;margin-bottom:10px}.greeting strong{font-size:15px}.greeting p{font-size:11px}.suggestions{grid-template-columns:repeat(2,1fr);gap:6px}.suggestion{min-height:58px;padding:8px;font-size:10px}.suggestion span{display:inline;font-size:14px;margin-right:4px}.suggestion small{display:inline;font-size:9px}.chat-box{max-height:170px;padding:5px}.composer-area{padding:8px 4px 0}.composer{padding:6px 8px 6px 12px;gap:2px}.tool{width:34px;height:36px;font-size:18px}#messageInput{font-size:13px;min-height:38px}.send{width:40px;height:40px}.footer-note{padding:8px 0}.powered{font-size:9px}.scene .hell-art,.scene .peace-art{width:50%;opacity:.55}}
 @media(max-width:420px){.nav button{font-size:10px;padding:7px}.stage{min-height:340px}.mascot-wrap{width:48%}.mode-callout{font-size:15px}.suggestion{font-size:9px}.install{padding:8px 11px;font-size:10px}.theme-btn{padding:7px 9px}.profile{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style></head>
-<body>
+
+/* FIXED MOOD WORLDS: valid CSS + strong full-screen mood changes */
+body, .scene, .scene::before, .hell-art, .peace-art { transition: background 850ms ease, background-color 850ms ease, opacity 850ms ease, filter 850ms ease; }
+.scene { background: linear-gradient(115deg,#09221c 0%,#09202b 48%,#07152a 100%) !important; }
+.scene::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:1; background: radial-gradient(ellipse at 50% 45%,rgba(20,90,72,.12),transparent 65%),linear-gradient(90deg,rgba(4,30,25,.28),rgba(5,17,29,.52) 50%,rgba(6,33,40,.22)) !important; }
+.hell-art,.peace-art { transition: opacity 850ms ease,filter 850ms ease; }
+body[data-mode="roast"] .scene { background:linear-gradient(115deg,#5b1206 0%,#27091c 48%,#100817 100%) !important; }
+body[data-mode="roast"] .scene::before { background:radial-gradient(ellipse at 12% 48%,rgba(255,70,12,.52),transparent 52%),radial-gradient(ellipse at 82% 55%,rgba(180,22,12,.25),transparent 55%),linear-gradient(90deg,rgba(75,5,0,.28),rgba(20,4,20,.40) 52%,rgba(10,4,18,.20)) !important; }
+body[data-mode="roast"] .hell-art { opacity:1 !important; filter:saturate(1.55) contrast(1.16) !important; }
+body[data-mode="roast"] .peace-art { opacity:.06 !important; }
+body[data-mode="peaceful"] .scene { background:linear-gradient(115deg,#064b35 0%,#0b3540 48%,#09243b 100%) !important; }
+body[data-mode="peaceful"] .scene::before { background:radial-gradient(ellipse at 88% 42%,rgba(40,220,145,.34),transparent 52%),radial-gradient(ellipse at 18% 70%,rgba(28,125,90,.20),transparent 50%),linear-gradient(90deg,rgba(3,35,24,.18),rgba(3,23,34,.36) 50%,rgba(4,30,40,.16)) !important; }
+body[data-mode="peaceful"] .peace-art { opacity:1 !important; filter:saturate(1.45) contrast(1.12) !important; }
+body[data-mode="peaceful"] .hell-art { opacity:.05 !important; }
+body[data-mode="bro"] .scene { background:linear-gradient(115deg,#21105b 0%,#211044 48%,#06365b 100%) !important; }
+body[data-mode="bro"] .scene::before { background:radial-gradient(ellipse at 15% 25%,rgba(166,76,255,.42),transparent 48%),radial-gradient(ellipse at 88% 65%,rgba(34,163,255,.42),transparent 52%),linear-gradient(90deg,rgba(28,12,55,.20),rgba(7,12,30,.38) 50%,rgba(4,22,47,.18)) !important; }
+body[data-mode="bro"] .hell-art { opacity:.12 !important; filter:hue-rotate(35deg) saturate(1.2) !important; }
+body[data-mode="bro"] .peace-art { opacity:.25 !important; filter:hue-rotate(20deg) saturate(1.5) !important; }
+.panel,.stage,.composer { backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+@media(max-width:760px){#messageInput{min-height:68px;max-height:190px;font-size:16px;line-height:1.45;padding:14px 7px}.composer{align-items:center;gap:6px;padding:10px 9px 10px 13px;border-radius:24px;box-shadow:0 0 0 4px rgba(139,58,255,.2),0 0 24px rgba(64,158,255,.28)}.tool{width:42px;height:42px;flex:0 0 42px;font-size:22px}.send{width:48px;height:48px;flex:0 0 48px}.composer-area{padding-bottom:12px}.chat-box{max-height:42vh}}
+</style>
+<style id="mood-worlds-cinematic-fix">
+/* Full-screen cinematic worlds: each mood now owns the entire background. */
+.scene{isolation:isolate;overflow:hidden;background:#090914!important}
+.scene:before{z-index:3;pointer-events:none;transition:background 1.1s ease,opacity 1.1s ease}
+.hell-art,.peace-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;mix-blend-mode:normal!important;transform:scale(1.035);transition:opacity 1.25s ease,filter 1.25s ease,transform 8s ease!important}
+.hell-art{opacity:0!important;filter:saturate(1.3) contrast(1.12)!important}
+.peace-art{opacity:0!important;filter:saturate(1.15) contrast(1.05)!important}
+body[data-mode="roast"] .hell-art{opacity:1!important;filter:saturate(1.55) contrast(1.13) brightness(.83)!important;transform:scale(1.09)!important}
+body[data-mode="roast"] .peace-art{opacity:0!important}
+body[data-mode="peaceful"] .peace-art{opacity:1!important;filter:saturate(1.28) contrast(1.08) brightness(.82)!important;transform:scale(1.07)!important}
+body[data-mode="peaceful"] .hell-art{opacity:0!important}
+body[data-mode="bro"] .hell-art,body[data-mode="bro"] .peace-art{opacity:0!important}
+body[data-mode="roast"] .scene{background:radial-gradient(ellipse at 50% 110%,#ff6a00 0%,#8d1808 30%,#260817 68%,#080611 100%)!important}
+body[data-mode="peaceful"] .scene{background:radial-gradient(ellipse at 50% 100%,#62d88a 0%,#155b49 35%,#092b3c 72%,#061321 100%)!important}
+body[data-mode="bro"] .scene{background:radial-gradient(ellipse at 15% 25%,#642bca 0%,transparent 42%),radial-gradient(ellipse at 85% 75%,#007fcb 0%,transparent 44%),linear-gradient(135deg,#090b29 0%,#17104a 48%,#061d3d 100%)!important}
+/* Animated firelight, drifting smoke and glowing embers */
+body[data-mode="roast"] .scene:before{background:linear-gradient(0deg,rgba(255,67,0,.35),transparent 40%),radial-gradient(ellipse at 18% 100%,rgba(255,72,0,.36),transparent 45%),linear-gradient(90deg,rgba(32,0,0,.14),rgba(9,4,20,.35) 55%,rgba(25,0,0,.12))!important;animation:hellBreath 4s ease-in-out infinite alternate}
+body[data-mode="roast"] .scene:after{content:"";position:absolute;inset:-15%;z-index:2;pointer-events:none;background-image:radial-gradient(circle,rgba(255,219,110,.95) 0 1.5px,transparent 3px),radial-gradient(circle,rgba(255,92,16,.85) 0 2px,transparent 4px),radial-gradient(circle,rgba(255,174,52,.8) 0 1px,transparent 3px);background-size:137px 173px,211px 229px,89px 117px;background-position:0 0,45px 70px,20px 30px;animation:embersRise 12s linear infinite;filter:drop-shadow(0 0 5px #ff4b08)}
+@keyframes hellBreath{from{opacity:.65;filter:saturate(1)}to{opacity:1;filter:saturate(1.35)}}
+@keyframes embersRise{from{transform:translate3d(0,8%,0)}to{transform:translate3d(-2%,-15%,0)}}
+/* Peaceful world: soft sun glow and slowly drifting atmospheric mist */
+body[data-mode="peaceful"] .scene:before{background:radial-gradient(ellipse at 75% 12%,rgba(255,238,170,.26),transparent 34%),linear-gradient(0deg,rgba(2,30,25,.22),transparent 58%),linear-gradient(90deg,rgba(2,24,24,.12),rgba(4,18,30,.2))!important;animation:natureGlow 8s ease-in-out infinite alternate}
+body[data-mode="peaceful"] .scene:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 15% 70%,rgba(207,255,229,.12),transparent 45%),radial-gradient(ellipse at 80% 55%,rgba(178,241,255,.1),transparent 42%);animation:mistDrift 18s ease-in-out infinite alternate}
+@keyframes natureGlow{from{opacity:.65}to{opacity:1}}
+@keyframes mistDrift{from{transform:translateX(-2%) scale(1)}to{transform:translateX(2%) scale(1.06)}}
+/* Friendly Bro: animated neon aurora, stars and energy glow */
+body[data-mode="bro"] .scene:before{background:linear-gradient(115deg,rgba(12,9,48,.12),rgba(10,12,45,.2)),radial-gradient(ellipse at 50% 0%,rgba(153,93,255,.2),transparent 55%)!important;animation:broPulse 6s ease-in-out infinite alternate}
+body[data-mode="bro"] .scene:after{content:"";position:absolute;inset:-20%;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(176,143,255,.85) 0 1px,transparent 2px),radial-gradient(circle,rgba(75,203,255,.8) 0 1.5px,transparent 3px),radial-gradient(ellipse at 30% 45%,rgba(106,54,255,.2),transparent 40%),radial-gradient(ellipse at 75% 65%,rgba(0,180,255,.18),transparent 42%);background-size:97px 113px,157px 181px,100% 100%,100% 100%;animation:starFloat 24s linear infinite}
+@keyframes broPulse{from{opacity:.55}to{opacity:1}}
+@keyframes starFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2%,-3%,0)}}
+@media(prefers-reduced-motion:reduce){.scene:before,.scene:after,.hell-art,.peace-art{animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="mood-worlds-peak-upgrade">
+/* Peaceful: a vivid alpine mountain-and-forest world with animated sunlight and drifting mist. */
+body[data-mode="peaceful"] .peace-art{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201080%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23071b35%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23247b83%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f6bd83%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22peak%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d6f4e7%22%2F%3E%3Cstop%20offset%3D%22.24%22%20stop-color%3D%22%23477f82%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23102f3c%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22forest%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%231b795d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23041d25%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22sun%22%3E%3Cstop%20stop-color%3D%22%23fff7d2%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23ffe1a0%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffd18a%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Ccircle%20cx%3D%221430%22%20cy%3D%22245%22%20r%3D%22270%22%20fill%3D%22url%28%23sun%29%22%2F%3E%3Ccircle%20cx%3D%221430%22%20cy%3D%22245%22%20r%3D%2276%22%20fill%3D%22%23fff0c2%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%20680%20270%20365%20470%20570%20720%20260%201020%20620%201280%20330%201550%20620%201760%20400%201920%20600V1080H0Z%22%20fill%3D%22%23244d5c%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22m130%20610%20140-245%2095%20135-55-18-38%2037-39-15-36%2040z%20M590%20505%20720%20260l180%20245-95-58-75%2038-62-28z%20M1150%20540l130-210%20180%20290-105-65-70%2032-65-30z%20M1640%20560l120-160%20160%20200-95-40-55%2024-60-27z%22%20fill%3D%22%23e2f4e7%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%20720Q340%20600%20650%20735T1280%20710T1920%20700V1080H0Z%22%20fill%3D%22%23246b62%22%2F%3E%3Cpath%20d%3D%22M0%20820Q400%20690%20760%20820T1450%20790T1920%20810V1080H0Z%22%20fill%3D%22%23123e3b%22%2F%3E%3Cpath%20d%3D%22M0%20920Q400%20790%20800%20930T1500%20890T1920%20920V1080H0Z%22%20fill%3D%22url%28%23forest%29%22%2F%3E%3Cg%20fill%3D%22%23092b2b%22%3E%3Cpath%20d%3D%22M70%201080%20150%20720%20230%201080M210%201080%20300%20680%20390%201080M420%201080%20500%20760%20580%201080M1390%201080%201480%20700%201570%201080M1580%201080%201680%20650%201780%201080M1760%201080%201840%20740%201920%201080%22%2F%3E%3Cpath%20d%3D%22M0%201080%2070%20800%20140%201080M330%201080%20390%20820%20450%201080M1180%201080%201240%20790%201300%201080M1510%201080%201580%20790%201650%201080%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%201010Q400%20930%20760%201000T1500%20970T1920%201000V1080H0Z%22%20fill%3D%22%23061b22%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E")!important;background-size:cover!important;background-position:center 54%!important;filter:saturate(1.38) contrast(1.08) brightness(.94)!important;animation:peacefulPan 24s ease-in-out infinite alternate}
+body[data-mode="peaceful"] .scene{background:linear-gradient(180deg,#09243c 0%,#1b6870 55%,#123c35 100%)!important}
+body[data-mode="peaceful"] .scene:before{background:radial-gradient(ellipse at 76% 17%,rgba(255,225,160,.35),transparent 27%),linear-gradient(180deg,rgba(7,26,42,.03),rgba(3,24,25,.26))!important;animation:mountainSun 7s ease-in-out infinite alternate}
+body[data-mode="peaceful"] .scene:after{background:radial-gradient(ellipse at 18% 76%,rgba(216,255,239,.23),transparent 35%),radial-gradient(ellipse at 74% 68%,rgba(207,244,255,.2),transparent 38%),linear-gradient(0deg,rgba(8,40,34,.18),transparent 50%)!important;animation:mountainMist 17s ease-in-out infinite alternate}
+@keyframes peacefulPan{from{transform:scale(1.04) translate3d(-.4%,0,0)}to{transform:scale(1.13) translate3d(.8%,-.5%,0)}}
+@keyframes mountainSun{from{opacity:.65;filter:blur(0)}to{opacity:1;filter:blur(2px)}}
+@keyframes mountainMist{from{transform:translate3d(-2%,1%,0) scale(1)}to{transform:translate3d(2%,-1%,0) scale(1.07)}}
+/* Friendly Bro: deep-space galaxy, nebula clouds and layered twinkling stars. */
+body[data-mode="bro"] .scene{background:radial-gradient(ellipse at 52% 48%,rgba(107,49,190,.58),transparent 34%),radial-gradient(ellipse at 78% 20%,rgba(0,172,224,.38),transparent 36%),radial-gradient(ellipse at 15% 78%,rgba(80,35,165,.48),transparent 42%),linear-gradient(135deg,#030617 0%,#090d2b 42%,#071b36 72%,#020714 100%)!important}
+body[data-mode="bro"] .scene:before{background:radial-gradient(ellipse at 50% 48%,rgba(155,94,255,.24),transparent 30%),conic-gradient(from 35deg at 52% 50%,transparent 0deg,rgba(72,160,255,.11) 55deg,transparent 115deg,rgba(189,87,255,.12) 205deg,transparent 285deg)!important;animation:galaxyNebula 18s ease-in-out infinite alternate}
+body[data-mode="bro"] .scene:after{inset:-30%;background-image:radial-gradient(circle,rgba(255,255,255,.98) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(153,211,255,.95) 0 1.4px,transparent 2.4px),radial-gradient(circle,rgba(218,171,255,.9) 0 1px,transparent 2px),radial-gradient(ellipse at 50% 50%,transparent 0 20%,rgba(112,65,208,.18) 31%,transparent 50%);background-size:83px 97px,137px 151px,193px 211px,100% 100%;background-position:0 0,43px 71px,91px 23px,center;animation:galaxyDrift 32s linear infinite;filter:drop-shadow(0 0 4px rgba(135,170,255,.8))}
+@keyframes galaxyNebula{from{transform:rotate(-7deg) scale(1);opacity:.55}to{transform:rotate(9deg) scale(1.16);opacity:1}}
+@keyframes galaxyDrift{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-3%,-4%,0) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){body[data-mode="peaceful"] .peace-art,body[data-mode="peaceful"] .scene:before,body[data-mode="peaceful"] .scene:after,body[data-mode="bro"] .scene:before,body[data-mode="bro"] .scene:after{animation:none!important}}
+</style>
+\n<style id="bro-visible-galaxy-starfield">
+/* FRIENDLY BRO: full-screen deep-space galaxy, unmistakable spiral arms and layered stars. */
+body[data-mode="bro"] .scene {
+  overflow:hidden!important; isolation:isolate!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(79,44,171,.30),transparent 38%),
+    radial-gradient(ellipse at 18% 82%,rgba(103,34,156,.22),transparent 42%),
+    radial-gradient(ellipse at 84% 18%,rgba(18,102,171,.20),transparent 38%),
+    linear-gradient(145deg,#02030d 0%,#080b25 48%,#030512 100%)!important;
+}
+body[data-mode="bro"] .scene:before {
+  z-index:2!important; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,231,255,.42),transparent 5%),
+    radial-gradient(ellipse at 50% 48%,rgba(176,111,255,.30),transparent 17%),
+    radial-gradient(ellipse at 50% 48%,rgba(68,93,224,.20),transparent 34%),
+    conic-gradient(from 12deg at 50% 48%,transparent 0deg,rgba(149,75,255,.22) 28deg,transparent 65deg,rgba(65,169,255,.18) 112deg,transparent 154deg,rgba(208,83,220,.18) 207deg,transparent 252deg,rgba(89,113,255,.18) 305deg,transparent 360deg),
+    radial-gradient(ellipse at 50% 48%,transparent 0 18%,rgba(7,7,25,.10) 42%,rgba(1,2,12,.42) 78%)!important;
+  filter:saturate(1.35)!important; animation:broGalaxyGlow 8s ease-in-out infinite alternate!important;
+}
+body[data-mode="bro"] .scene:after {
+  content:""!important; display:block!important; position:absolute!important; inset:-18%!important; z-index:2!important; pointer-events:none!important;
+  background-image:
+    radial-gradient(2px 2px at 4% 12%,#fff 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 13% 42%,#dce8ff 98%,transparent 100%),
+    radial-gradient(2px 2px at 22% 78%,#fff 98%,transparent 100%),
+    radial-gradient(1px 1px at 31% 21%,#bcdcff 98%,transparent 100%),
+    radial-gradient(2px 2px at 42% 66%,#fff 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 53% 13%,#f0dcff 98%,transparent 100%),
+    radial-gradient(2px 2px at 64% 84%,#fff 98%,transparent 100%),
+    radial-gradient(1px 1px at 73% 37%,#d5e7ff 98%,transparent 100%),
+    radial-gradient(2px 2px at 82% 69%,#fff 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 94% 19%,#e4d4ff 98%,transparent 100%),
+    radial-gradient(ellipse at 50% 48%,transparent 0 12%,rgba(173,103,255,.23) 17%,transparent 23%,rgba(68,162,255,.20) 30%,transparent 37%,rgba(206,91,231,.16) 44%,transparent 51%);
+  background-size:173px 151px,211px 197px,263px 239px,307px 281px,349px 317px,397px 359px,443px 401px,487px 433px,523px 479px,571px 521px,100% 100%;
+  background-position:0 0,41px 73px,89px 31px,17px 109px,121px 53px,59px 157px,177px 91px,97px 19px,211px 137px,31px 211px,0 0;
+  animation:broStarTravel 70s linear infinite,broStarTwinkle 4.5s ease-in-out infinite alternate!important;
+  filter:drop-shadow(0 0 3px rgba(165,195,255,.75))!important;
+}
+@keyframes broGalaxyGlow {from{opacity:.62;filter:saturate(1.1) brightness(.9)}to{opacity:1;filter:saturate(1.55) brightness(1.2)}}
+@keyframes broStarTravel {from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-3%,2%,0) rotate(2deg)}}
+@keyframes broStarTwinkle {from{opacity:.62}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body[data-mode="bro"] .scene:before,body[data-mode="bro"] .scene:after{animation:none!important}}
+</style>\n
+</head>
+<body data-mode="peaceful">
 <div class="scene"><div class="hell-art"></div><div class="peace-art"></div></div>
 <div class="app">
 <aside class="sidebar panel">
@@ -92,7 +208,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 /* FLOATING FEATHERS ON BOTH WORLDS */
 function createFeathers(){const perSide=36;for(const side of ['left','right']){for(let i=0;i<perSide;i++){const f=document.createElement('div');f.className='feather '+side;f.textContent='🪶';const x=side==='left'?Math.random()*46:54+Math.random()*46;f.style.left=x+'vw';f.style.animationDuration=(12+Math.random()*18)+'s';f.style.animationDelay=(-Math.random()*30)+'s';f.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(f)}}}createFeathers();
 let currentMode='peaceful';
-function selectMode(mode,button){currentMode=mode;document.querySelectorAll('.mode-option').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));document.querySelectorAll('.mode-card').forEach(x=>x.classList.remove('active'));const names={roast:['🔥 HELL ROAST','Savage. Funny. Brutal.'],peaceful:['🌿 PEACEFUL','Calm. Helpful. Kind.'],bro:['😎 FRIENDLY BRO','Casual. Supportive.']};document.getElementById('currentMoodName').textContent=names[mode][0];document.getElementById('currentMoodDesc').textContent=names[mode][1];showToast('Mood changed: '+names[mode][0])}
+function selectMode(mode,button){if(!['roast','peaceful','bro'].includes(mode))return;currentMode=mode;document.body.setAttribute('data-mode',mode);document.querySelectorAll('.mode-option').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));document.querySelectorAll('.mode-card').forEach(x=>x.classList.remove('active'));const names={roast:['🔥 HELL ROAST','Savage. Funny. Brutal.'],peaceful:['🌿 PEACEFUL','Calm. Helpful. Kind.'],bro:['😎 FRIENDLY BRO','Casual. Supportive.']};document.getElementById('currentMoodName').textContent=names[mode][0];document.getElementById('currentMoodDesc').textContent=names[mode][1];showToast('Mood changed: '+names[mode][0])}
 const MEMORY_KEY='roastPeaceMemories',HISTORY_KEY='roastPeaceChatHistory';function getMemories(){try{return JSON.parse(localStorage.getItem(MEMORY_KEY)||'[]')}catch{return []}}function saveMemory(m){if(typeof m!=='string'||!m.trim())return;let a=getMemories();if(!a.includes(m))a.unshift(m);a=a.slice(0,30);localStorage.setItem(MEMORY_KEY,JSON.stringify(a))}function clearMemory(){if(confirm('Clear all saved browser memories?')){localStorage.removeItem(MEMORY_KEY);showToast('Saved memories cleared')}}
 let conversations=[],currentChatId=null,lastUserMessage='',busy=false;function loadHistory(){try{conversations=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{conversations=[]}if(conversations.length){currentChatId=conversations[0].id;openChat(currentChatId)}else newChat(false);renderHistory()}function saveHistory(){localStorage.setItem(HISTORY_KEY,JSON.stringify(conversations.slice(0,50)));renderHistory()}function getCurrentChat(){let c=conversations.find(x=>x.id===currentChatId);if(!c){c={id:Date.now().toString(),title:'New chat',messages:[]};currentChatId=c.id;conversations.unshift(c)}return c}function newChat(save=true){currentChatId=Date.now().toString();conversations.unshift({id:currentChatId,title:'New chat',messages:[]});document.getElementById('chatBox').innerHTML='';if(save)saveHistory();messageInput.focus()}function toggleHistory(){document.getElementById('historyDrawer').classList.toggle('open');renderHistory()}function renderHistory(){const list=document.getElementById('historyList');if(!list)return;const q=(document.getElementById('historySearch')?.value||'').toLowerCase();list.innerHTML='';conversations.filter(c=>(c.title||'New chat').toLowerCase().includes(q)).slice(0,50).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===currentChatId?' active':'');b.textContent='💬 '+c.title;b.onclick=()=>{openChat(c.id);document.getElementById('historyDrawer').classList.remove('open')};list.appendChild(b)})}function openChat(id){currentChatId=id;const c=conversations.find(x=>x.id===id);chatBox.innerHTML='';(c?.messages||[]).forEach(m=>renderMessage(m.text,m.role,false));renderHistory()}function addToHistory(role,text){const c=getCurrentChat();c.messages.push({role,text});if(c.title==='New chat'&&role==='user')c.title=text.slice(0,34)+(text.length>34?'…':'');saveHistory()}
 function renderMessage(text,role,actions=true){const row=document.createElement('div');row.className='message-row '+(role==='user'?'user-row':'ai-row');const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'👤':'👑';const content=document.createElement('div');content.className='message-content';const name=document.createElement('div');name.className='message-name';name.textContent=role==='user'?'You':'Roast Peace AI';const body=document.createElement('div');body.className='message-text';body.textContent=text;content.append(name,body);if(role==='assistant'&&actions){const bar=document.createElement('div');bar.className='actions';const cp=document.createElement('button');cp.textContent='📋 Copy';cp.onclick=()=>navigator.clipboard.writeText(text).then(()=>showToast('Copied!')).catch(()=>showToast('Copy unavailable'));bar.append(cp);content.append(bar)}row.append(av,content);chatBox.append(row);chatBox.scrollTop=chatBox.scrollHeight}function addMessage(text,role){renderMessage(text,role);addToHistory(role,text)}function useSuggestion(text){messageInput.value=text;chatForm.requestSubmit()}
