@@ -260,4 +260,36 @@ messageInput.addEventListener('input',()=>{messageInput.style.height='auto';mess
 let deferredInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e});async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();const r=await deferredInstallPrompt.userChoice;showToast(r.outcome==='accepted'?'App install started!':'Install cancelled');deferredInstallPrompt=null}else showToast('Open Chrome menu ⋮ → Install app / Add to Home screen')}
 function showToast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3000)}
 loadHistory();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(console.error));
-</script></body></html>
+</script>
+
+<div class="mobile-mood-bar">
+  <button onclick="selectMode('roast',this)">🔥 HELL ROAST</button>
+  <button onclick="selectMode('peaceful',this)">🌿 PEACEFUL</button>
+  <button onclick="selectMode('bro',this)">😎 FRIENDLY BRO</button>
+</div>
+
+<style>
+.mobile-mood-bar{display:none}
+@media(max-width:1120px){
+  .mobile-mood-bar{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:10px;
+    position:sticky;
+    bottom:0;
+    z-index:99;
+    background:#101326;
+  }
+  .mobile-mood-bar button{
+    padding:10px;
+    border-radius:12px;
+    color:white;
+    background:#30234b;
+    border:1px solid #a46bff;
+    font-weight:bold;
+  }
+}
+</style>
+
+</body></html>
