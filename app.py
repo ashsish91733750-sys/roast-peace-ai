@@ -2,7 +2,13 @@
 from flask import Flask, render_template, request, jsonify, send_from_directory
 from chatbot import get_response
 
+# ==========================================
+#             ROAST PEACE AI
+#       CREATED & OWNED BY ASHISH MAHTO
+# ==========================================
+
 app = Flask(__name__)
+
 
 @app.route("/")
 def home():
@@ -15,22 +21,34 @@ def service_worker():
         app.static_folder,
         "service-worker.js"
     )
+
     response.headers["Service-Worker-Allowed"] = "/"
     response.headers["Cache-Control"] = "no-cache"
+
     return response
 
 
 @app.route("/chat", methods=["POST"])
 def chat():
+
     data = request.get_json(silent=True) or {}
 
     user_message = data.get("message", "")
     mode = data.get("mode", "peaceful")
     memories = data.get("memories", [])
 
+    # Validate user message
     if not isinstance(user_message, str) or not user_message.strip():
-        return jsonify({"error": "Please enter a message."}), 400
+        return jsonify({
+            "reply": "Please enter a message.",
+            "memory": ""
+        }), 400
 
+    # Validate mode
+    if not isinstance(mode, str):
+        mode = "peaceful"
+
+    # Validate memories
     if not isinstance(memories, list):
         memories = []
 
@@ -47,16 +65,24 @@ def chat():
             memories
         )
 
+        # chatbot.py returns a string, not a dictionary
+        if isinstance(result, dict):
+            reply = result.get("reply", "")
+            memory = result.get("memory", "")
+        else:
+            reply = str(result)
+            memory = ""
+
         return jsonify({
-            "reply": result["reply"],
-            "memory": result["memory"]
+            "reply": reply,
+            "memory": memory
         })
 
     except Exception as error:
-        print("Chat error:", error)
+        print("Chat error:", repr(error))
 
         return jsonify({
-            "reply": "Bro 😭 Something went wrong. Please try again!",
+            "reply": "Bro 😭 Something went wrong connecting to my AI brain. Please try again!",
             "memory": ""
         }), 500
 
