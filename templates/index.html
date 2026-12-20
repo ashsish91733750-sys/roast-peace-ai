@@ -283,8 +283,8 @@ style="width:100%;padding:10px;border-radius:10px;background:#151c29;border:1px 
 </div>
 
 <div class="mode-strip">
-<button class="mode-card active roast" onclick="selectMode('roast',this)">🔥 Hell Roast</button>
-<button class="mode-card peace" onclick="selectMode('peaceful',this)">🕊 Peace</button>
+<button class="mode-card roast" onclick="selectMode('roast',this)">🔥 Hell Roast</button>
+<button class="mode-card active peace" onclick="selectMode('peaceful',this)">🕊 Peace</button>
 <button class="mode-card bro" onclick="selectMode('bro',this)">😎 Bro Chill</button>
 </div>
 
@@ -333,6 +333,18 @@ style="width:100%;padding:10px;border-radius:10px;background:#151c29;border:1px 
 </section>
 </div>
 
+
+<div class="mood-overlay" id="moodOverlay" role="dialog" aria-modal="true" aria-labelledby="moodHeading">
+ <div class="mood-modal">
+  <h2 id="moodHeading">✨ WHICH MOOD ARE YOU IN TODAY?</h2>
+  <p class="mood-intro">Pick your vibe before chatting. You can switch moods anytime.</p>
+  <button class="mood-choice roast" onclick="chooseMood('roast')"><span class="mood-emoji">🔥</span><span><strong>HELL ROAST</strong><small>Savage, funny and playful roasting. Choose this if you're ready for jokes!</small></span></button>
+  <button class="mood-choice peace" onclick="chooseMood('peaceful')"><span class="mood-emoji">🕊️</span><span><strong>PEACEFUL</strong><small>Calm, kind, helpful and supportive conversations.</small></span></button>
+  <button class="mood-choice bro" onclick="chooseMood('bro')"><span class="mood-emoji">😎</span><span><strong>FRIENDLY BRO</strong><small>Casual, funny and friendly. Let's chill and talk!</small></span></button>
+  <p class="mood-footnote">Your mood controls how Roast Peace AI talks to you.</p>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -354,12 +366,31 @@ createFeathers("hellWorld",20);
 createFeathers("peaceWorld",20);
 
 /* MODE */
-let currentMode="roast";
+let currentMode="peaceful";
+
+function updateModeButtons(mode){
+ document.querySelectorAll(".mode-card").forEach(button=>{
+  button.classList.remove("active");
+  if((mode==="roast"&&button.classList.contains("roast"))||
+     (mode==="peaceful"&&button.classList.contains("peace"))||
+     (mode==="bro"&&button.classList.contains("bro"))){
+   button.classList.add("active");
+  }
+ });
+}
+
+function chooseMood(mode){
+ currentMode=mode;
+ updateModeButtons(mode);
+ document.getElementById("moodOverlay").style.display="none";
+ showToast("Your mood: "+({"roast":"Hell Roast 🔥","peaceful":"Peaceful 🕊️","bro":"Friendly Bro 😎"}[mode]||mode));
+ messageInput.focus();
+}
+
 function selectMode(mode,button){
-currentMode=mode;
-document.querySelectorAll(".mode-card").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-showToast("Mode switched: "+mode);
+ currentMode=mode;
+ updateModeButtons(mode);
+ showToast("Mode switched: "+mode);
 }
 
 /* BROWSER MEMORY */
