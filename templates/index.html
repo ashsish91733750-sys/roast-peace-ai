@@ -235,6 +235,33 @@ width:260px;box-shadow:20px 0 50px #0009
 .mode-card{font-size:10px;padding:7px}
 .message-text{font-size:14px}
 }
+
+/* FULL-SCREEN MOOD PICKER: stays centered and visible on Android without scrolling */
+.mood-overlay{
+ position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;background:rgba(3,6,12,.88);backdrop-filter:blur(10px);
+ z-index:99999;overflow-y:auto;
+}
+.mood-modal{
+ width:min(100%,480px);max-height:calc(100dvh - 36px);overflow-y:auto;
+ background:linear-gradient(160deg,#171e2d,#0d121d);
+ border:1px solid #39445b;border-radius:22px;padding:clamp(20px,5vw,30px);
+ box-shadow:0 25px 90px #000b;text-align:center;
+}
+.mood-modal h2{font-size:clamp(21px,5vw,28px);line-height:1.25;color:#fff;margin-bottom:10px}
+.mood-intro{font-size:13px;line-height:1.5;color:#aab5c8;margin-bottom:18px}
+.mood-choice{width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+ padding:14px;margin:10px 0;border:1px solid #354057;border-radius:15px;
+ background:#151c29;transition:transform .15s,border-color .15s}
+.mood-choice:hover{transform:translateY(-2px);border-color:#8585ff}
+.mood-emoji{font-size:28px;flex-shrink:0}
+.mood-choice strong{display:block;font-size:14px;margin-bottom:5px}
+.mood-choice small{display:block;color:#aab5c8;font-size:11px;line-height:1.45}
+.mood-choice.roast strong{color:#ff986e}.mood-choice.peace strong{color:#83f0b5}.mood-choice.bro strong{color:#aaa6ff}
+.mood-footnote{font-size:11px;color:#7f8ba0;margin-top:15px}
+@media(max-width:380px){.mood-modal{padding:17px}.mood-choice{padding:12px;gap:10px}.mood-choice small{font-size:10px}}
+
 </style>
 </head>
 
