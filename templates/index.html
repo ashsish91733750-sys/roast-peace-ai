@@ -72,8 +72,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <div class="chat-box" id="chatBox"></div>
   <div class="composer-area"><form class="composer" id="chatForm">
     <button type="button" class="tool" title="Quick prompt" onclick="messageInput.focus()">ϟ</button>
-    <textarea id="messageInput" rows="1" placeholder="Type your message here..." required></textarea>
-    <button type="button" class="tool" id="attachButton" title="Attach file">📎</button><input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp">
+    <textarea id="messageInput" rows="1" placeholder="Type your message here..."></textarea>
+    <button type="button" class="tool" id="attachButton" title="Attach file">📎</button><input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.pdf,.docx,.png,.jpg,.jpeg,.webp" multiple>
     <button type="button" class="tool" id="voiceButton" title="Voice input">🎙</button>
     <button type="submit" class="send" id="sendButton" title="Send">➤</button>
   </form><div class="attachment-name" id="attachmentName"></div><div class="footer-note">AI can make mistakes. Check important information.　 <span class="powered">✨　Powered by your AI provider　✨</span></div></div>
@@ -90,17 +90,56 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <div class="toast" id="toast"></div>
 <script>
 /* FLOATING FEATHERS ON BOTH WORLDS */
-function createFeathers(){for(let i=0;i<24;i++){const f=document.createElement('div');f.className='feather '+(i%2?'left':'right');f.textContent='🪶';f.style.left=(Math.random()*100)+'vw';f.style.animationDuration=(12+Math.random()*18)+'s';f.style.animationDelay=(-Math.random()*25)+'s';f.style.fontSize=(15+Math.random()*17)+'px';document.body.appendChild(f)}}createFeathers();
+function createFeathers(){const perSide=36;for(const side of ['left','right']){for(let i=0;i<perSide;i++){const f=document.createElement('div');f.className='feather '+side;f.textContent='🪶';const x=side==='left'?Math.random()*46:54+Math.random()*46;f.style.left=x+'vw';f.style.animationDuration=(12+Math.random()*18)+'s';f.style.animationDelay=(-Math.random()*30)+'s';f.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(f)}}}createFeathers();
 let currentMode='peaceful';
 function selectMode(mode,button){currentMode=mode;document.querySelectorAll('.mode-option').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));document.querySelectorAll('.mode-card').forEach(x=>x.classList.remove('active'));const names={roast:['🔥 HELL ROAST','Savage. Funny. Brutal.'],peaceful:['🌿 PEACEFUL','Calm. Helpful. Kind.'],bro:['😎 FRIENDLY BRO','Casual. Supportive.']};document.getElementById('currentMoodName').textContent=names[mode][0];document.getElementById('currentMoodDesc').textContent=names[mode][1];showToast('Mood changed: '+names[mode][0])}
 const MEMORY_KEY='roastPeaceMemories',HISTORY_KEY='roastPeaceChatHistory';function getMemories(){try{return JSON.parse(localStorage.getItem(MEMORY_KEY)||'[]')}catch{return []}}function saveMemory(m){if(typeof m!=='string'||!m.trim())return;let a=getMemories();if(!a.includes(m))a.unshift(m);a=a.slice(0,30);localStorage.setItem(MEMORY_KEY,JSON.stringify(a))}function clearMemory(){if(confirm('Clear all saved browser memories?')){localStorage.removeItem(MEMORY_KEY);showToast('Saved memories cleared')}}
 let conversations=[],currentChatId=null,lastUserMessage='',busy=false;function loadHistory(){try{conversations=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{conversations=[]}if(conversations.length){currentChatId=conversations[0].id;openChat(currentChatId)}else newChat(false);renderHistory()}function saveHistory(){localStorage.setItem(HISTORY_KEY,JSON.stringify(conversations.slice(0,50)));renderHistory()}function getCurrentChat(){let c=conversations.find(x=>x.id===currentChatId);if(!c){c={id:Date.now().toString(),title:'New chat',messages:[]};currentChatId=c.id;conversations.unshift(c)}return c}function newChat(save=true){currentChatId=Date.now().toString();conversations.unshift({id:currentChatId,title:'New chat',messages:[]});document.getElementById('chatBox').innerHTML='';if(save)saveHistory();messageInput.focus()}function toggleHistory(){document.getElementById('historyDrawer').classList.toggle('open');renderHistory()}function renderHistory(){const list=document.getElementById('historyList');if(!list)return;const q=(document.getElementById('historySearch')?.value||'').toLowerCase();list.innerHTML='';conversations.filter(c=>(c.title||'New chat').toLowerCase().includes(q)).slice(0,50).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===currentChatId?' active':'');b.textContent='💬 '+c.title;b.onclick=()=>{openChat(c.id);document.getElementById('historyDrawer').classList.remove('open')};list.appendChild(b)})}function openChat(id){currentChatId=id;const c=conversations.find(x=>x.id===id);chatBox.innerHTML='';(c?.messages||[]).forEach(m=>renderMessage(m.text,m.role,false));renderHistory()}function addToHistory(role,text){const c=getCurrentChat();c.messages.push({role,text});if(c.title==='New chat'&&role==='user')c.title=text.slice(0,34)+(text.length>34?'…':'');saveHistory()}
 function renderMessage(text,role,actions=true){const row=document.createElement('div');row.className='message-row '+(role==='user'?'user-row':'ai-row');const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'👤':'👑';const content=document.createElement('div');content.className='message-content';const name=document.createElement('div');name.className='message-name';name.textContent=role==='user'?'You':'Roast Peace AI';const body=document.createElement('div');body.className='message-text';body.textContent=text;content.append(name,body);if(role==='assistant'&&actions){const bar=document.createElement('div');bar.className='actions';const cp=document.createElement('button');cp.textContent='📋 Copy';cp.onclick=()=>navigator.clipboard.writeText(text).then(()=>showToast('Copied!')).catch(()=>showToast('Copy unavailable'));bar.append(cp);content.append(bar)}row.append(av,content);chatBox.append(row);chatBox.scrollTop=chatBox.scrollHeight}function addMessage(text,role){renderMessage(text,role);addToHistory(role,text)}function useSuggestion(text){messageInput.value=text;chatForm.requestSubmit()}
-/* ATTACHMENT: text formats are included in prompt; other formats are selected only (backend needs file parsing). */
-let attachedText='';const fileInput=document.getElementById('fileInput');document.getElementById('attachButton').onclick=()=>fileInput.click();fileInput.onchange=async()=>{const f=fileInput.files[0];if(!f)return;document.getElementById('attachmentName').textContent='Selected: '+f.name;attachedText='';if(/\.(txt|md|csv|json)$/i.test(f.name)){try{attachedText='\n\n[Attached file: '+f.name+']\n'+(await f.text()).slice(0,16000);showToast('Text file ready to send with your message.')}catch{showToast('Could not read this file.')}}else{showToast('File selected. This chat backend cannot analyse PDF, Word or image files yet.')} };
+/* ATTACHMENTS: send original files to the Flask/Gemini backend. */
+const fileInput=document.getElementById('fileInput');
+document.getElementById('attachButton').onclick=()=>fileInput.click();
+fileInput.onchange=()=>{
+  const files=Array.from(fileInput.files||[]);
+  document.getElementById('attachmentName').textContent=files.length?('📎 '+files.map(f=>f.name).join(', ')):'';
+  if(files.length)showToast(files.length+' file(s) ready to analyse.');
+};
 /* SPEECH TO TEXT: supported browsers such as Chrome; requires microphone permission and HTTPS. */
 document.getElementById('voiceButton').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showToast('Voice typing is not supported in this browser. Try Chrome.');return}const rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.onresult=e=>{messageInput.value+=(messageInput.value?' ':'')+e.results[0][0].transcript;messageInput.focus()};rec.onerror=()=>showToast('Microphone error. Check browser permission.');rec.start();showToast('Listening… speak now')};
-const chatForm=document.getElementById('chatForm'),messageInput=document.getElementById('messageInput'),chatBox=document.getElementById('chatBox'),sendButton=document.getElementById('sendButton');chatForm.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;let msg=messageInput.value.trim();if(!msg&&!attachedText)return;msg+=attachedText;attachedText='';lastUserMessage=msg;addMessage(msg,'user');messageInput.value='';document.getElementById('attachmentName').textContent='';fileInput.value='';sendButton.disabled=true;busy=true;const typing=document.createElement('div');typing.className='typing';typing.textContent='Roast Peace AI is thinking…';chatBox.append(typing);chatBox.scrollTop=chatBox.scrollHeight;try{const res=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,mode:currentMode,memories:getMemories()})});const data=await res.json();typing.remove();if(!res.ok)throw new Error(data.error||'Server error');addMessage(data.reply||data.response||'I received an empty reply.','assistant');if(data.memory)saveMemory(data.memory)}catch(err){typing.remove();addMessage('Bro 😭 Something went wrong connecting to my AI brain. Please try again!','assistant');console.error(err)}finally{busy=false;sendButton.disabled=false;messageInput.focus()}});
+const chatForm=document.getElementById('chatForm'),messageInput=document.getElementById('messageInput'),chatBox=document.getElementById('chatBox'),sendButton=document.getElementById('sendButton');
+chatForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const msg=messageInput.value.trim();
+  const files=Array.from(fileInput.files||[]);
+  if(!msg&&!files.length)return;
+  const displayText=msg+(files.length?'\n\n📎 Attached: '+files.map(f=>f.name).join(', '):'');
+  lastUserMessage=displayText;
+  addMessage(displayText,'user');
+  messageInput.value='';
+  document.getElementById('attachmentName').textContent='';
+  sendButton.disabled=true;busy=true;
+  const typing=document.createElement('div');typing.className='typing';typing.textContent='Roast Peace AI is thinking…';chatBox.append(typing);chatBox.scrollTop=chatBox.scrollHeight;
+  try{
+    const formData=new FormData();
+    formData.append('message',msg);
+    formData.append('mode',currentMode);
+    formData.append('memories',JSON.stringify(getMemories()));
+    files.forEach(file=>formData.append('files',file,file.name));
+    const res=await fetch('/chat',{method:'POST',body:formData});
+    const data=await res.json();
+    typing.remove();
+    if(!res.ok)throw new Error(data.reply||data.error||'Server error');
+    addMessage(data.reply||data.response||'I received an empty reply.','assistant');
+    if(data.memory)saveMemory(data.memory);
+  }catch(err){
+    typing.remove();
+    addMessage(err.message||'Bro 😭 Something went wrong connecting to my AI brain. Please try again!','assistant');
+    console.error(err);
+  }finally{
+    fileInput.value='';busy=false;sendButton.disabled=false;messageInput.focus();
+  }
+});
 messageInput.addEventListener('input',()=>{messageInput.style.height='auto';messageInput.style.height=Math.min(messageInput.scrollHeight,120)+'px'});document.getElementById('historySearch').addEventListener('input',renderHistory);
 let deferredInstallPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e});async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();const r=await deferredInstallPrompt.userChoice;showToast(r.outcome==='accepted'?'App install started!':'Install cancelled');deferredInstallPrompt=null}else showToast('Open Chrome menu ⋮ → Install app / Add to Home screen')}
 function showToast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3000)}
